@@ -1,46 +1,1022 @@
-@font-face {
-  font-family: "Aquarelle";
-  src: url("./Aquarelle.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
 
-:root {
-  --font: "Aquarelle", Georgia, serif;
-}
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
-body,
-h1, h2, h3,
-p, a, span, div,
-time, address,
-button, input, select, textarea {
-  font-family: var(--font);
-  font-weight: 400;
-  font-style: normal;
-}
+  <meta name="theme-color" content="#eee3d3">
 
-/* Чуть больше пространства для рукописных букв */
-body {
-  line-height: 1.85;
-}
+  <title>Никита и Любовь — 07.07.2027</title>
 
-.hero h1 {
-  line-height: 1.25;
-}
+  <meta
+    name="description"
+    content="Приглашение на свадьбу Никиты и Любови — 7 июля 2027 года. Будем счастливы разделить этот день с вами!"
+  >
 
-.eyebrow,
-.hero-date,
-.footer-date {
-  letter-spacing: normal;
-}
+  <style>
+    /*
+      ПОДКЛЮЧЕНИЕ ШРИФТА
 
-.button {
-  font-size: 22px;
-}
+      Файл Aquarelle.woff2 должен находиться
+      в той же папке, что и index.html.
 
-.color-name,
-.event-note,
-.form-link {
-  font-size: 20px;
-}
+      Название файла, включая регистр букв,
+      должно точно совпадать.
+    */
+
+    @font-face {
+      font-family: "Aquarelle";
+      src: url("./Aquarelle.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --background: #eee3d3;
+      --paper: #fffcf5;
+      --text: #59432e;
+      --heading: #705333;
+      --muted: #796344;
+      --gold: #96794d;
+      --line: rgba(147, 119, 70, .36);
+      --font: "Aquarelle", Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 25px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: var(--font);
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--heading);
+      line-height: 1.35;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 5px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 6px;
+    }
+
+    p {
+      margin-bottom: 20px;
+    }
+
+    /* Общий фон */
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          ellipse at 48% 15%,
+          rgba(255, 253, 247, .85),
+          transparent 60%
+        ),
+        var(--background);
+    }
+
+    /*
+      Декоративные переливы:
+      имитация мягких складок атласа.
+    */
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+
+      background-image:
+        linear-gradient(
+          132deg,
+          transparent 0%,
+          transparent 64%,
+          rgba(143, 118, 86, .17) 68%,
+          rgba(255, 254, 247, .96) 72%,
+          rgba(211, 192, 166, .48) 76%,
+          rgba(255, 252, 240, .9) 80%,
+          transparent 87%
+        ),
+        linear-gradient(
+          47deg,
+          rgba(244, 235, 219, .95) 0%,
+          rgba(255, 255, 248, .98) 5%,
+          rgba(174, 148, 112, .25) 9%,
+          rgba(255, 253, 243, .95) 13%,
+          transparent 24%
+        );
+
+      background-size: 100% 1100px;
+      background-repeat: repeat-y;
+      background-position: center top;
+    }
+
+    /* Тонкая рамка по краям всей страницы */
+
+    .page::after {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      z-index: -1;
+      border: 1px solid rgba(147, 119, 70, .58);
+      pointer-events: none;
+    }
+
+    .container {
+      width: min(100% - 64px, 940px);
+      margin-inline: auto;
+    }
+
+    .narrow {
+      max-width: 680px;
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.6;
+    }
+
+    /* Первый экран */
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 20px 0 30px;
+      font-size: clamp(70px, 12vw, 128px);
+      line-height: 1.35;
+    }
+
+    .name {
+      display: block;
+    }
+
+    .ampersand {
+      display: block;
+      margin: -5px 0;
+      color: var(--gold);
+      font-size: .43em;
+      line-height: 1.2;
+    }
+
+    .hero-date {
+      display: inline-block;
+      margin-bottom: 30px;
+      padding: 18px 8px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+
+      color: var(--heading);
+      font-size: clamp(35px, 6.7vw, 62px);
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .hero-caption {
+      max-width: 500px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: 29px;
+      line-height: 1.6;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      max-width: 100%;
+      padding: 13px 27px;
+
+      border: 1px solid #82653f;
+      background: #82653f;
+      color: #fffaf0;
+
+      font-size: 25px;
+      line-height: 1.5;
+      text-align: center;
+      text-decoration: none;
+
+      transition:
+        background .25s ease,
+        color .25s ease;
+    }
+
+    .button:hover {
+      background: #fffaf0;
+      color: var(--heading);
+    }
+
+    /* Основные разделы */
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(43px, 7vw, 65px);
+    }
+
+    .panel {
+      padding: 45px 35px;
+      border: 1px solid var(--line);
+      background: rgba(255, 252, 245, .8);
+      box-shadow: 0 15px 45px rgba(106, 79, 45, .05);
+    }
+
+    .intro {
+      text-align: center;
+    }
+
+    .signature {
+      margin: 30px 0 0;
+      color: var(--heading);
+      font-size: 33px;
+      line-height: 1.6;
+    }
+
+    /* Декоративная веточка */
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 25px;
+      color: var(--gold);
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      width: 48px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .ornament svg {
+      display: block;
+      width: 50px;
+      height: 32px;
+    }
+
+    /* Программа */
+
+    .timeline {
+      max-width: 690px;
+      margin-inline: auto;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 22px;
+      padding: 25px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .time {
+      padding-top: 3px;
+      color: var(--heading);
+      font-size: 34px;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .event-title {
+      margin-bottom: 8px;
+      font-size: 34px;
+    }
+
+    .event-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 23px;
+      line-height: 1.7;
+    }
+
+    /* Место проведения */
+
+    .place-card {
+      position: relative;
+      max-width: 680px;
+      margin-inline: auto;
+      padding: 55px 32px;
+      border: 1px solid var(--line);
+      background: rgba(255, 252, 245, .84);
+      text-align: center;
+    }
+
+    .place-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+
+    .place-card h3 {
+      margin-bottom: 18px;
+      font-size: clamp(49px, 8vw, 70px);
+    }
+
+    .address {
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 28px;
+      font-style: normal;
+      line-height: 1.7;
+    }
+
+    /* Дресс-код без изображений */
+
+    .dress-description {
+      max-width: 620px;
+      margin: 0 auto 35px;
+      text-align: center;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px 18px;
+      max-width: 620px;
+      margin-inline: auto;
+    }
+
+    .color-item {
+      text-align: center;
+    }
+
+    .swatch {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 15px;
+      border: 1px solid rgba(112, 83, 51, .25);
+      border-radius: 50%;
+      background: var(--tone);
+      box-shadow: 0 0 0 5px rgba(255, 252, 245, .65);
+    }
+
+    .color-name {
+      font-size: 23px;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+
+    .dress-note {
+      max-width: 570px;
+      margin: 35px auto 0;
+      color: var(--muted);
+      font-size: 23px;
+      text-align: center;
+    }
+
+    /* Анкета */
+
+    .rsvp-text {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .deadline {
+      display: block;
+      margin: 12px 0;
+      color: var(--heading);
+      font-size: 32px;
+    }
+
+    .form-wrap {
+      max-width: 700px;
+      margin-inline: auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .form-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 1427px;
+      border: 0;
+    }
+
+    .form-link {
+      margin: 25px 0 0;
+      color: var(--muted);
+      font-size: 23px;
+      text-align: center;
+    }
+
+    footer {
+      padding: 45px 32px 70px;
+      text-align: center;
+    }
+
+    .footer-names {
+      margin-bottom: 12px;
+      color: var(--heading);
+      font-size: clamp(35px, 6vw, 49px);
+      line-height: 1.5;
+    }
+
+    .footer-date {
+      margin: 0;
+      color: var(--muted);
+      font-size: 29px;
+    }
+
+    /* Мягкое появление текста */
+
+    .motion-ready .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity .9s ease,
+        transform .9s ease;
+    }
+
+    .motion-ready .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Телефоны */
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 23px;
+      }
+
+      .container {
+        width: calc(100% - 44px);
+      }
+
+      .page::before {
+        background-size: 100% 850px;
+      }
+
+      .page::after {
+        inset: 10px;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .eyebrow {
+        font-size: 22px;
+      }
+
+      .hero h1 {
+        font-size: clamp(65px, 16vw, 95px);
+      }
+
+      .hero-date {
+        font-size: clamp(31px, 8vw, 46px);
+        padding-inline: 2px;
+      }
+
+      .hero-caption {
+        font-size: 26px;
+      }
+
+      .button {
+        padding: 13px 20px;
+        font-size: 23px;
+      }
+
+      .section-title {
+        font-size: clamp(39px, 10vw, 52px);
+      }
+
+      .panel {
+        padding: 32px 18px;
+      }
+
+      .signature {
+        font-size: 29px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 73px 1fr;
+        gap: 12px;
+      }
+
+      .time {
+        font-size: 29px;
+      }
+
+      .event-title {
+        font-size: 29px;
+      }
+
+      .event-note {
+        font-size: 22px;
+      }
+
+      .place-card {
+        padding: 42px 25px;
+      }
+
+      .address {
+        font-size: 26px;
+      }
+
+      .palette {
+        gap: 28px 10px;
+      }
+
+      .swatch {
+        width: 58px;
+        height: 58px;
+      }
+
+      .color-name {
+        font-size: 21px;
+      }
+
+      .dress-note {
+        font-size: 22px;
+      }
+
+      .deadline {
+        font-size: 29px;
+      }
+
+      .form-wrap {
+        margin-inline: -5px;
+      }
+
+      .form-link {
+        font-size: 22px;
+      }
+    }
+
+    /* Отключение анимации по настройкам устройства */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+
+      .motion-ready .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header class="hero">
+      <div class="container">
+        <p class="eyebrow reveal">
+          Приглашение на нашу свадьбу
+        </p>
+
+        <h1 class="reveal">
+          <span class="name">Никита</span>
+          <span class="ampersand">&amp;</span>
+          <span class="name">Любовь</span>
+        </h1>
+
+        <div class="reveal">
+          <time class="hero-date" datetime="2027-07-07">
+            07 · 07 · 2027
+          </time>
+
+          <div>
+            <a class="button" href="#rsvp">
+              Подтвердить присутствие
+            </a>
+          </div>
+
+          <p class="hero-caption">
+            Счастье — разделить этот день с вами
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="container narrow">
+          <div class="panel">
+
+            <div class="ornament reveal" aria-hidden="true">
+              <svg
+                viewBox="0 0 60 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 28Q30 25 51 8"/>
+
+                  <path
+                    d="M22 24Q10 10 24 12Q31 16 22 24Z"
+                  />
+
+                  <path
+                    d="M33 18Q27 3 39 7Q44 12 33 18Z"
+                  />
+
+                  <path
+                    d="M27 22Q43 30 45 20Q38 15 27 22Z"
+                  />
+                </g>
+              </svg>
+            </div>
+
+            <div class="section-heading reveal">
+              <h2 class="section-title">
+                Дорогие родные и друзья!
+              </h2>
+            </div>
+
+            <div class="intro reveal">
+              <p>
+                Совсем скоро наступит день,
+                который станет началом нашей семьи.
+              </p>
+
+              <p>
+                Мы хотим наполнить его улыбками,
+                тёплыми объятиями и голосами любимых людей.
+              </p>
+
+              <p>
+                Приглашаем вас разделить с нами
+                нашу свадьбу — 7 июля 2027 года.
+              </p>
+
+              <p class="signature">
+                С любовью,<br>
+                Никита и Любовь
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+
+          <div class="section-heading reveal">
+            <p class="eyebrow">Наш день</p>
+            <h2 class="section-title">Моменты счастья</h2>
+          </div>
+
+          <div class="timeline panel">
+
+            <div class="timeline-item reveal">
+              <time
+                class="time"
+                datetime="2027-07-07T15:30"
+              >
+                15:30
+              </time>
+
+              <div>
+                <h3 class="event-title">Сбор гостей</h3>
+
+                <p class="event-note">
+                  Встречаемся, обнимаемся
+                  и настраиваемся на прекрасный вечер.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal">
+              <time
+                class="time"
+                datetime="2027-07-07T16:00"
+              >
+                16:00
+              </time>
+
+              <div>
+                <h3 class="event-title">
+                  Праздничный банкет
+                </h3>
+
+                <p class="event-note">
+                  Тёплые слова, любимые люди
+                  и счастливые мгновения.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal">
+              <time
+                class="time"
+                datetime="2027-07-07T22:00"
+              >
+                22:00
+              </time>
+
+              <div>
+                <h3 class="event-title">
+                  Завершение вечера
+                </h3>
+
+                <p class="event-note">
+                  Сохраняем этот день в сердце.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+
+          <div class="section-heading reveal">
+            <p class="eyebrow">Увидимся здесь</p>
+            <h2 class="section-title">Место встречи</h2>
+          </div>
+
+          <div class="place-card reveal">
+            <h3>«Охотник»</h3>
+
+            <address class="address">
+              Курган,<br>
+              Тайный переулок, 7
+            </address>
+
+            <a
+              class="button"
+              href="https://yandex.ru/maps/?text=Курган%2C%20Тайный%20переулок%2C%207"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Найти адрес на карте
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="dress-code">
+        <div class="container narrow">
+          <div class="panel">
+
+            <div class="section-heading reveal">
+              <p class="eyebrow">Цвета нашего праздника</p>
+              <h2 class="section-title">Дресс-код</h2>
+            </div>
+
+            <p class="dress-description reveal">
+              Будем рады, если вы поддержите
+              палитру нашей свадьбы.
+              Выберите оттенок, который ближе именно вам.
+            </p>
+
+            <div class="palette reveal">
+
+              <div
+                class="color-item"
+                style="--tone: #553d2e"
+              >
+                <div class="swatch" aria-hidden="true"></div>
+                <div class="color-name">Шоколадный</div>
+              </div>
+
+              <div
+                class="color-item"
+                style="--tone: #dccfbc"
+              >
+                <div class="swatch" aria-hidden="true"></div>
+                <div class="color-name">Шампань</div>
+              </div>
+
+              <div
+                class="color-item"
+                style="--tone: #bf9c98"
+              >
+                <div class="swatch" aria-hidden="true"></div>
+                <div class="color-name">Пыльная роза</div>
+              </div>
+
+              <div
+                class="color-item"
+                style="--tone: #9aa284"
+              >
+                <div class="swatch" aria-hidden="true"></div>
+                <div class="color-name">Шалфейный</div>
+              </div>
+
+              <div
+                class="color-item"
+                style="--tone: #f2dfa0"
+              >
+                <div class="swatch" aria-hidden="true"></div>
+                <div class="color-name">Сливочно-жёлтый</div>
+              </div>
+
+              <div
+                class="color-item"
+                style="--tone: #650c21"
+              >
+                <div class="swatch" aria-hidden="true"></div>
+                <div class="color-name">Бордовый</div>
+              </div>
+
+            </div>
+
+            <p class="dress-note reveal">
+              Главное — ваше удобство
+              и хорошее настроение.
+              Будем счастливы видеть каждого из вас!
+            </p>
+
+          </div>
+        </div>
+      </section>
+
+      <section id="rsvp">
+        <div class="container">
+
+          <div class="section-heading reveal">
+            <p class="eyebrow">Будете с нами?</p>
+            <h2 class="section-title">
+              Ждём вашего ответа
+            </h2>
+          </div>
+
+          <p class="rsvp-text reveal">
+            Пожалуйста, заполните небольшую анкету
+            <span class="deadline">
+              до 1 июня 2027 года
+            </span>
+            Ваш ответ поможет нам позаботиться
+            о каждом госте.
+          </p>
+
+          <div class="form-wrap">
+            <iframe
+              title="Анкета гостя на свадьбу Никиты и Любови"
+              src="https://docs.google.com/forms/d/e/1FAIpQLSeVO6vHlJbaPf-M5I9mbHattFIDDMarxaJT8ucuWPK_8oY_lg/viewform?embedded=true"
+              width="640"
+              height="1427"
+              loading="lazy"
+            >Загрузка анкеты…</iframe>
+          </div>
+
+          <p class="form-link">
+            Если анкета не отображается,
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeVO6vHlJbaPf-M5I9mbHattFIDDMarxaJT8ucuWPK_8oY_lg/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+            >откройте её в отдельной вкладке</a>.
+          </p>
+
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="footer-names">
+        Никита &amp; Любовь
+      </p>
+
+      <p class="footer-date">
+        07 · 07 · 2027
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (
+        reducedMotion ||
+        !("IntersectionObserver" in window)
+      ) {
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1
+        }
+      );
+
+      document.documentElement.classList.add(
+        "motion-ready"
+      );
+
+      document.querySelectorAll(".reveal").forEach(
+        (element) => {
+          observer.observe(element);
+        }
+      );
+    })();
+  </script>
+</body>
+</html>
