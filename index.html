@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#faf7f1">
+  <meta name="theme-color" content="#f6f0e7">
 
   <title>Никита и Любовь — 07.07.2027</title>
 
   <meta
     name="description"
-    content="Приглашение на свадьбу Никиты и Любови. 7 июля 2027 года, Курган, «Охотник»."
+    content="Приглашение на свадьбу Никиты и Любови — 7 июля 2027 года."
   >
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,16 +21,22 @@
 
   <style>
     :root {
-      --milk: #faf7f1;
-      --cream: #efe7dd;
-      --chocolate: #3e2923;
-      --muted: #75655d;
-      --line: #d7c8b9;
+      --milk: #f6f0e7;
+      --chocolate: #503a2e;
+      --muted: #79675b;
+      --line: #d7c7b6;
+
+      --champagne: #dccfbc;
+      --rose: #bf9c98;
+      --sage: #9aa284;
+      --butter: #f2dfa0;
+      --wine: #650c21;
+
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "Manrope", Arial, sans-serif;
 
-      /* Тонкий декоративный узор, напоминающий кружево. */
-      --lace: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%233e2923' stroke-width='.65'%3E%3Ccircle cx='50' cy='50' r='37'/%3E%3Ccircle cx='50' cy='50' r='31' stroke-dasharray='1 3'/%3E%3Ccircle cx='50' cy='50' r='8'/%3E%3Cellipse cx='50' cy='30' rx='8' ry='19'/%3E%3Cellipse cx='50' cy='70' rx='8' ry='19'/%3E%3Cellipse cx='30' cy='50' rx='19' ry='8'/%3E%3Cellipse cx='70' cy='50' rx='19' ry='8'/%3E%3Cellipse cx='50' cy='30' rx='8' ry='19' transform='rotate(45 50 50)'/%3E%3Cellipse cx='50' cy='70' rx='8' ry='19' transform='rotate(45 50 50)'/%3E%3Cellipse cx='30' cy='50' rx='19' ry='8' transform='rotate(45 50 50)'/%3E%3Cellipse cx='70' cy='50' rx='19' ry='8' transform='rotate(45 50 50)'/%3E%3Cpath d='M0 0Q25 0 25 25T50 50M100 0Q75 0 75 25T50 50M0 100Q25 100 25 75T50 50M100 100Q75 100 75 75T50 50'/%3E%3C/g%3E%3C/svg%3E");
+      /* Белый кружевной узор без внешних изображений */
+      --lace: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='white' stroke-width='1'%3E%3Ccircle cx='70' cy='70' r='57'/%3E%3Ccircle cx='70' cy='70' r='51' stroke-dasharray='1 4'/%3E%3Ccircle cx='70' cy='70' r='43'/%3E%3Ccircle cx='70' cy='70' r='9'/%3E%3Cellipse cx='70' cy='47' rx='10' ry='23'/%3E%3Cellipse cx='70' cy='93' rx='10' ry='23'/%3E%3Cellipse cx='47' cy='70' rx='23' ry='10'/%3E%3Cellipse cx='93' cy='70' rx='23' ry='10'/%3E%3Cg transform='rotate(45 70 70)'%3E%3Cellipse cx='70' cy='47' rx='10' ry='23'/%3E%3Cellipse cx='70' cy='93' rx='10' ry='23'/%3E%3Cellipse cx='47' cy='70' rx='23' ry='10'/%3E%3Cellipse cx='93' cy='70' rx='23' ry='10'/%3E%3C/g%3E%3Cpath d='M0 0Q35 0 35 35T70 70M140 0Q105 0 105 35T70 70M0 140Q35 140 35 105T70 70M140 140Q105 140 105 105T70 70'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='70' cy='7' r='2'/%3E%3Ccircle cx='70' cy='133' r='2'/%3E%3Ccircle cx='7' cy='70' r='2'/%3E%3Ccircle cx='133' cy='70' r='2'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     * {
@@ -44,8 +50,10 @@
 
     body {
       margin: 0;
-      background: var(--milk);
       color: var(--chocolate);
+      background-color: var(--milk);
+      background-image: var(--lace);
+      background-size: 140px 140px;
       font-family: var(--sans);
       font-size: 15px;
       line-height: 1.85;
@@ -74,7 +82,7 @@
 
     .container {
       width: min(100% - 40px, 1000px);
-      margin: 0 auto;
+      margin-inline: auto;
     }
 
     .narrow {
@@ -82,98 +90,62 @@
       margin-inline: auto;
     }
 
-    .center {
-      text-align: center;
-    }
-
     .eyebrow {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: .24em;
+      letter-spacing: .22em;
       text-transform: uppercase;
     }
 
-    /* Первый экран */
+    /* Первый экран: без адреса и названия площадки */
 
     .hero {
-      position: relative;
-      display: grid;
       min-height: 100svh;
+      display: grid;
       align-items: center;
-      overflow: hidden;
-      padding: 62px 0 44px;
+      padding: 65px 0;
       text-align: center;
-      background:
-        radial-gradient(ellipse at center, #fffdf9, transparent 70%),
-        var(--milk);
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      width: clamp(45px, 13vw, 190px);
-      background-image: var(--lace);
-      background-size: 100px 100px;
-      opacity: .14;
-      pointer-events: none;
-    }
-
-    .hero::before {
-      left: 0;
-      border-right: 1px solid var(--line);
-    }
-
-    .hero::after {
-      right: 0;
-      border-left: 1px solid var(--line);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
     }
 
     .hero h1 {
-      margin: 24px 0 22px;
-      font-size: clamp(68px, 12vw, 134px);
-      letter-spacing: -.045em;
+      margin: 28px 0;
+      font-size: clamp(72px, 12vw, 134px);
       line-height: .88;
+      letter-spacing: -.045em;
     }
 
-    .hero h1 .name {
+    .name {
       display: block;
     }
 
-    .hero h1 .ampersand {
+    .ampersand {
       display: block;
-      margin: 12px 0 15px;
+      margin: 14px 0 18px;
+      color: var(--muted);
       font-size: .38em;
       font-style: italic;
-      color: var(--muted);
     }
 
     .hero-date {
       display: inline-block;
-      margin: 8px 0 17px;
-      padding: 17px 12px;
+      margin: 8px 0 29px;
+      padding: 18px 10px;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       font-family: var(--serif);
-      font-size: clamp(38px, 7.5vw, 68px);
+      font-size: clamp(38px, 7.5vw, 70px);
       font-variant-numeric: lining-nums;
-      letter-spacing: .055em;
+      letter-spacing: .04em;
       line-height: 1.1;
       white-space: nowrap;
     }
 
-    .hero-place {
-      margin: 0 0 19px;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: .1em;
+    .hero-caption {
+      margin: 28px 0 0;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-style: italic;
     }
 
     .button {
@@ -181,61 +153,48 @@
       align-items: center;
       justify-content: center;
       min-height: 50px;
-      padding: 14px 26px;
+      padding: 14px 25px;
       border: 1px solid var(--chocolate);
       background: var(--chocolate);
-      color: var(--milk);
+      color: #fffaf3;
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: .03em;
       text-align: center;
       text-decoration: none;
       transition: background .25s, color .25s, transform .25s;
     }
 
     .button:hover {
-      background: transparent;
+      background: #fffaf3;
       color: var(--chocolate);
       transform: translateY(-2px);
     }
 
-    .hero-caption {
-      margin: 26px 0 0;
-      color: var(--muted);
-      font-family: var(--serif);
-      font-size: 23px;
-      font-style: italic;
-    }
-
-    /* Общие блоки */
+    /* Секции сохраняют общий кружевной фон */
 
     section {
-      padding: 96px 0;
+      padding: 85px 0;
     }
 
     .section-heading {
-      margin-bottom: 36px;
+      margin-bottom: 35px;
       text-align: center;
     }
 
     .section-heading .eyebrow {
-      margin-bottom: 12px;
       color: var(--muted);
+      margin-bottom: 12px;
     }
 
     .section-title {
-      margin: 0;
-      font-size: clamp(42px, 7vw, 64px);
+      margin-bottom: 0;
+      font-size: clamp(43px, 7vw, 65px);
       letter-spacing: -.025em;
     }
 
     .intro {
       font-size: 16px;
       text-align: center;
-    }
-
-    .intro p {
-      margin-bottom: 20px;
     }
 
     .signature {
@@ -250,36 +209,30 @@
       align-items: center;
       justify-content: center;
       gap: 18px;
-      margin-bottom: 30px;
-      color: var(--muted);
+      margin-bottom: 28px;
       font-family: var(--serif);
-      font-size: 25px;
+      font-size: 27px;
     }
 
     .ornament::before,
     .ornament::after {
       content: "";
-      width: 52px;
+      width: 55px;
       height: 1px;
       background: var(--line);
     }
 
-    .tinted {
-      background: var(--cream);
-    }
-
-    /* Расписание */
+    /* Программа */
 
     .timeline {
-      max-width: 590px;
-      margin: 0 auto;
+      max-width: 600px;
+      margin-inline: auto;
     }
 
     .timeline-item {
       display: grid;
       grid-template-columns: 105px 1fr;
-      gap: 28px;
-      align-items: start;
+      gap: 25px;
       padding: 27px 0;
       border-top: 1px solid var(--line);
     }
@@ -296,13 +249,12 @@
     }
 
     .event-title {
-      margin: 0;
-      font-family: var(--serif);
+      margin-bottom: 6px;
       font-size: 30px;
     }
 
     .event-note {
-      margin: 7px 0 0;
+      margin: 0;
       color: var(--muted);
       font-size: 13px;
     }
@@ -312,9 +264,10 @@
     .place-card {
       position: relative;
       max-width: 670px;
-      margin: 0 auto;
-      padding: 58px 25px;
+      margin-inline: auto;
+      padding: 55px 25px;
       border: 1px solid var(--line);
+      background: rgba(255, 252, 247, .48);
       text-align: center;
     }
 
@@ -327,87 +280,114 @@
     }
 
     .place-card h3 {
-      margin-bottom: 15px;
-      font-size: clamp(45px, 8vw, 64px);
+      margin-bottom: 18px;
+      font-size: clamp(48px, 8vw, 65px);
     }
 
-    .place-card p {
+    .address {
       margin-bottom: 25px;
-      color: var(--muted);
+      font-size: 16px;
+      font-style: normal;
     }
 
-    /* Дресс-код */
+    /* Палитра */
 
     .dress-description {
-      max-width: 590px;
+      max-width: 650px;
       margin: 0 auto 30px;
       text-align: center;
     }
 
     .palette {
-      display: flex;
-      justify-content: center;
-      gap: 17px;
-      margin: 0 0 38px;
-    }
-
-    .swatch {
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(62, 41, 35, .18);
-      border-radius: 50%;
-    }
-
-    .swatch:nth-child(1) { background: #f5eee4; }
-    .swatch:nth-child(2) { background: #d9c6af; }
-    .swatch:nth-child(3) { background: #b49a7f; }
-    .swatch:nth-child(4) { background: #795a46; }
-    .swatch:nth-child(5) { background: #3e2923; }
-
-    .moodboard {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 14px;
+      max-width: 730px;
+      margin: 0 auto 45px;
     }
 
-    .look {
-      margin: 0;
-    }
-
-    .photo-frame {
-      overflow: hidden;
-      aspect-ratio: 3 / 4.5;
-      background: #e2d7cb;
-    }
-
-    .look:nth-child(even) {
-      padding-top: 30px;
-    }
-
-    .look img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: saturate(.65);
-      transition: transform .6s;
-    }
-
-    .look:hover img {
-      transform: scale(1.035);
-    }
-
-    .look figcaption {
-      margin-top: 12px;
-      color: var(--muted);
-      font-family: var(--serif);
-      font-size: 22px;
+    .color-item {
       text-align: center;
     }
 
+    .color-circle {
+      width: 55px;
+      height: 55px;
+      margin: 0 auto 10px;
+      border: 1px solid rgba(80, 58, 46, .15);
+      border-radius: 50%;
+      background: var(--tone);
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .18);
+    }
+
+    .color-name {
+      display: block;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* Коллаж с образами */
+
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .look-card {
+      margin: 0;
+      padding: 13px 13px 18px;
+      border: 1px solid rgba(80, 58, 46, .13);
+      background: #fffaf3;
+      box-shadow: 0 8px 24px rgba(80, 58, 46, .06);
+    }
+
+    .look-card:nth-child(3n + 1) {
+      transform: rotate(-2deg);
+    }
+
+    .look-card:nth-child(3n + 2) {
+      margin-top: 24px;
+      transform: rotate(1.5deg);
+    }
+
+    .look-card:nth-child(3n) {
+      transform: rotate(-1deg);
+    }
+
+    .look-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 260 / 320;
+      background: #eee5da;
+      color: var(--tone);
+    }
+
+    .look-card figcaption {
+      padding-top: 15px;
+      text-align: center;
+    }
+
+    .look-title {
+      display: block;
+      margin-bottom: 7px;
+      font-family: var(--serif);
+      font-size: 29px;
+      line-height: 1.1;
+    }
+
+    .look-description {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
     .dress-note {
-      max-width: 620px;
-      margin: 28px auto 0;
+      max-width: 650px;
+      margin: 40px auto 0;
       color: var(--muted);
       font-size: 13px;
       text-align: center;
@@ -417,17 +397,13 @@
 
     .rsvp-text {
       max-width: 580px;
-      margin: 0 auto 32px;
+      margin: 0 auto 30px;
       text-align: center;
-    }
-
-    .deadline {
-      font-weight: 600;
     }
 
     .form-wrap {
       max-width: 700px;
-      margin: 0 auto;
+      margin-inline: auto;
       overflow: hidden;
       border: 1px solid var(--line);
       background: #fff;
@@ -442,93 +418,73 @@
 
     .form-link {
       margin: 24px 0 0;
-      color: var(--muted);
       font-size: 13px;
       text-align: center;
     }
 
     footer {
-      position: relative;
-      overflow: hidden;
-      padding: 65px 20px;
+      padding: 55px 20px 65px;
       text-align: center;
     }
 
-    footer::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: var(--lace);
-      background-size: 100px;
-      opacity: .065;
-      pointer-events: none;
-    }
-
     .footer-names {
-      position: relative;
       margin-bottom: 10px;
       font-family: var(--serif);
-      font-size: 39px;
+      font-size: 41px;
     }
 
     .footer-date {
-      position: relative;
       margin: 0;
       font-size: 12px;
       letter-spacing: .2em;
     }
 
-    /*
-      Без JavaScript текст остаётся видимым.
-      Анимация включается только после запуска скрипта.
-    */
+    .svg-library {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Появление текста */
+
     .motion-ready .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .85s ease, transform .85s ease;
+      translate: 0 20px;
+      transition: opacity .85s ease, translate .85s ease;
     }
 
     .motion-ready .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      translate: 0 0;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 650px) {
       section {
-        padding: 65px 0;
+        padding: 62px 0;
       }
 
       .hero {
-        padding: 48px 0 38px;
-      }
-
-      .hero::before,
-      .hero::after {
-        width: 30px;
-        opacity: .1;
-      }
-
-      .hero .eyebrow {
-        font-size: 9px;
-        letter-spacing: .16em;
+        padding: 55px 0;
       }
 
       .hero h1 {
-        font-size: clamp(64px, 16vw, 96px);
+        font-size: clamp(68px, 17vw, 100px);
       }
 
       .hero-date {
-        font-size: clamp(34px, 9vw, 52px);
-        letter-spacing: .025em;
+        font-size: clamp(34px, 9vw, 54px);
+        letter-spacing: .015em;
       }
 
       .hero-caption {
-        font-size: 21px;
+        font-size: 22px;
       }
 
       .timeline-item {
-        grid-template-columns: 80px 1fr;
-        gap: 18px;
+        grid-template-columns: 78px 1fr;
+        gap: 15px;
       }
 
       .time {
@@ -536,33 +492,44 @@
       }
 
       .event-title {
-        font-size: 26px;
-      }
-
-      .moodboard {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px 12px;
-      }
-
-      .look:nth-child(even) {
-        padding-top: 22px;
-      }
-
-      .look figcaption {
-        font-size: 21px;
+        font-size: 27px;
       }
 
       .palette {
-        gap: 12px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px 12px;
+        max-width: 360px;
       }
 
-      .swatch {
-        width: 39px;
-        height: 39px;
+      .collage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+      }
+
+      .look-card {
+        padding: 8px 8px 14px;
+      }
+
+      .look-card:nth-child(n) {
+        margin-top: 0;
+        transform: rotate(-1deg);
+      }
+
+      .look-card:nth-child(even) {
+        margin-top: 18px;
+        transform: rotate(1deg);
+      }
+
+      .look-title {
+        font-size: 24px;
+      }
+
+      .look-description {
+        font-size: 10px;
       }
 
       .place-card {
-        padding: 44px 25px;
+        padding: 44px 24px;
       }
 
       .form-wrap {
@@ -584,15 +551,170 @@
 
       .motion-ready .reveal {
         opacity: 1;
-        transform: none;
+        translate: none;
       }
     }
   </style>
 </head>
 
 <body>
+  <!-- Встроенные иллюстрации одежды для коллажа -->
+  <svg
+    class="svg-library"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <defs>
+      <!-- Платье-комбинация и аксессуары -->
+      <symbol id="look-slip" viewBox="0 0 260 320">
+        <ellipse cx="112" cy="292" rx="72" ry="9"
+          fill="#503a2e" opacity=".08"/>
+
+        <path
+          d="M88 42L88 75M135 42L135 75"
+          fill="none" stroke="currentColor"
+          stroke-width="5" stroke-linecap="round"
+        />
+
+        <path
+          d="M87 71Q111 96 136 71L143 137
+             Q153 210 177 280
+             Q113 300 48 280
+             Q72 211 81 137Z"
+          fill="currentColor"
+        />
+
+        <path
+          d="M94 105Q112 160 76 279
+             M125 104Q115 185 150 280"
+          fill="none" stroke="#fff" stroke-width="3"
+          opacity=".3"
+        />
+
+        <path
+          d="M83 139Q111 148 143 139"
+          fill="none" stroke="#503a2e"
+          stroke-width="2" opacity=".16"
+        />
+
+        <!-- Небольшая сумка -->
+        <rect x="187" y="146" width="49" height="36"
+          rx="6" fill="#c8b18d"/>
+        <path d="M197 146V138Q211 122 225 138V146"
+          fill="none" stroke="#9e8058" stroke-width="3"/>
+        <circle cx="211" cy="162" r="3" fill="#fff5d5"/>
+
+        <!-- Серьги -->
+        <circle cx="196" cy="70" r="9"
+          fill="none" stroke="#b99b62" stroke-width="3"/>
+        <circle cx="225" cy="70" r="9"
+          fill="none" stroke="#b99b62" stroke-width="3"/>
+
+        <!-- Туфли -->
+        <path d="M188 245L207 263L202 277L178 270Z"
+          fill="#aa896e"/>
+        <path d="M221 238L237 258L231 274L211 263Z"
+          fill="#aa896e"/>
+      </symbol>
+
+      <!-- Костюм с рубашкой -->
+      <symbol id="look-suit" viewBox="0 0 260 320">
+        <ellipse cx="113" cy="295" rx="73" ry="8"
+          fill="#503a2e" opacity=".08"/>
+
+        <path d="M77 42L108 35L141 42L155 132
+                 L128 146L109 129L91 146L63 132Z"
+          fill="currentColor"/>
+
+        <path d="M78 42L55 52L35 138L54 146L81 85
+                 M140 42L163 52L184 138L165 146L138 85"
+          fill="currentColor"/>
+
+        <path d="M93 39L109 93L126 39"
+          fill="#fff8eb"/>
+
+        <path d="M90 39L79 59L101 87L109 116
+                 M129 39L141 59L119 87L109 116"
+          fill="none" stroke="#fff"
+          stroke-width="2" opacity=".42"/>
+
+        <circle cx="112" cy="119" r="2" fill="#e1ceb0"/>
+
+        <path d="M78 155L143 155L151 278L121 278
+                 L110 191L99 278L69 278Z"
+          fill="currentColor"/>
+
+        <path d="M89 168L84 270M132 168L137 270"
+          fill="none" stroke="#fff"
+          stroke-width="2" opacity=".2"/>
+
+        <path d="M68 279L98 279L98 291L57 291Q55 284 68 279
+                 M121 279L151 279L162 288L162 293L121 293Z"
+          fill="#503a2e"/>
+
+        <!-- Часы -->
+        <rect x="209" y="53" width="12" height="55"
+          rx="5" fill="#7d6653"/>
+        <circle cx="215" cy="80" r="15"
+          fill="#c3a36a"/>
+        <circle cx="215" cy="80" r="11"
+          fill="#fff8eb"/>
+        <path d="M215 72V80L221 84"
+          fill="none" stroke="#503a2e" stroke-width="1.5"/>
+
+        <!-- Ремень -->
+        <path d="M192 175H238V190H192Z" fill="#765443"/>
+        <rect x="207" y="175" width="16" height="15"
+          rx="2" fill="none" stroke="#c3a36a" stroke-width="3"/>
+
+        <path d="M196 247L237 247L230 269L204 269Z"
+          fill="#dbcab5"/>
+      </symbol>
+
+      <!-- Платье с рукавами -->
+      <symbol id="look-midi" viewBox="0 0 260 320">
+        <ellipse cx="111" cy="292" rx="74" ry="9"
+          fill="#503a2e" opacity=".08"/>
+
+        <path
+          d="M82 42L99 37Q112 61 125 37L143 42
+             L169 85L147 101L132 78L133 129
+             Q152 197 171 263
+             Q113 290 49 263
+             Q69 196 88 129L90 78L73 102L52 85Z"
+          fill="currentColor"
+        />
+
+        <path d="M87 129Q110 139 134 129"
+          fill="none" stroke="#fff" stroke-width="4" opacity=".4"/>
+
+        <path d="M104 146L86 266M121 146L143 267"
+          fill="none" stroke="#fff" stroke-width="3" opacity=".28"/>
+
+        <path d="M104 48L112 91L121 48"
+          fill="none" stroke="#fff" stroke-width="2" opacity=".35"/>
+
+        <!-- Клатч -->
+        <rect x="185" y="153" width="56" height="35"
+          rx="4" fill="#d2bd9d"/>
+        <path d="M186 155L213 173L240 155"
+          fill="none" stroke="#a88a61" stroke-width="2"/>
+
+        <!-- Подвеска -->
+        <path d="M193 53Q212 91 233 53"
+          fill="none" stroke="#b99b62" stroke-width="2"/>
+        <circle cx="213" cy="76" r="5" fill="#b99b62"/>
+
+        <!-- Туфли -->
+        <path d="M187 250L210 261L205 277L181 268Z
+                 M220 244L240 259L232 275L213 263Z"
+          fill="#aa896e"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <header class="hero">
-    <div class="container hero-content">
+    <div class="container">
       <p class="eyebrow reveal">Приглашение на нашу свадьбу</p>
 
       <h1 class="reveal">
@@ -606,11 +728,11 @@
           07 · 07 · 2027
         </time>
 
-        <p class="hero-place">Курган · «Охотник»</p>
-
-        <a class="button" href="#rsvp">
-          Подтвердить присутствие
-        </a>
+        <div>
+          <a class="button" href="#rsvp">
+            Подтвердить присутствие
+          </a>
+        </div>
 
         <p class="hero-caption">
           День, с которого начинается наша семья
@@ -626,7 +748,9 @@
 
         <div class="section-heading reveal">
           <p class="eyebrow">Самое важное — рядом</p>
-          <h2 class="section-title">Дорогие родные<br>и друзья!</h2>
+          <h2 class="section-title">
+            Дорогие родные<br>и друзья!
+          </h2>
         </div>
 
         <div class="intro reveal">
@@ -642,12 +766,14 @@
             на нашей свадьбе <strong>7 июля 2027 года</strong>.
           </p>
 
-          <p class="signature">С любовью, Никита и Любовь</p>
+          <p class="signature">
+            С любовью, Никита и Любовь
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="tinted">
+    <section>
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow">Наш день</p>
@@ -702,110 +828,193 @@
         </div>
 
         <div class="place-card reveal">
-          <p class="eyebrow">Курган · Болдинцево</p>
+          <p class="eyebrow">Наш праздник</p>
           <h3>«Охотник»</h3>
-          <p>Здесь мы разделим с вами наш особенный день.</p>
+
+          <address class="address">
+            Курган, Тайный переулок, 7
+          </address>
 
           <a
             class="button"
-            href="https://go.2gis.com/xUibD"
+            href="https://yandex.ru/maps/?text=Курган%2C%20Тайный%20переулок%2C%207"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Открыть карту и построить маршрут
+            Найти адрес на карте
           </a>
         </div>
       </div>
     </section>
 
-    <section class="tinted" id="dress-code">
+    <section id="dress-code">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow">Вдохновение для вашего образа</p>
+          <p class="eyebrow">Цвета нашего праздника</p>
           <h2 class="section-title">Дресс-код</h2>
         </div>
 
         <p class="dress-description reveal">
-          Нам будет приятно, если в ваших образах найдут
-          отражение оттенки нашего праздника:
-          молочный, бежевый, карамельный и тёмный шоколад.
+          Будем рады, если вы поддержите палитру нашей свадьбы.
+          Глубокие винные и шоколадные оттенки,
+          нежная пыльная роза, мягкий шалфей,
+          шампань и сливочно-жёлтый —
+          выберите то, что ближе именно вам.
         </p>
 
-        <div
-          class="palette reveal"
-          role="img"
-          aria-label="Палитра: молочный, бежевый, карамельный, коричневый и тёмный шоколад"
-        >
-          <span class="swatch"></span>
-          <span class="swatch"></span>
-          <span class="swatch"></span>
-          <span class="swatch"></span>
-          <span class="swatch"></span>
+        <div class="palette reveal">
+          <div class="color-item" style="--tone: #503a2e">
+            <div class="color-circle" aria-hidden="true"></div>
+            <span class="color-name">Шоколадный</span>
+          </div>
+
+          <div class="color-item" style="--tone: #dccfbc">
+            <div class="color-circle" aria-hidden="true"></div>
+            <span class="color-name">Шампань</span>
+          </div>
+
+          <div class="color-item" style="--tone: #bf9c98">
+            <div class="color-circle" aria-hidden="true"></div>
+            <span class="color-name">Пыльная роза</span>
+          </div>
+
+          <div class="color-item" style="--tone: #9aa284">
+            <div class="color-circle" aria-hidden="true"></div>
+            <span class="color-name">Шалфейный</span>
+          </div>
+
+          <div class="color-item" style="--tone: #f2dfa0">
+            <div class="color-circle" aria-hidden="true"></div>
+            <span class="color-name">Сливочно-жёлтый</span>
+          </div>
+
+          <div class="color-item" style="--tone: #650c21">
+            <div class="color-circle" aria-hidden="true"></div>
+            <span class="color-name">Бордовый</span>
+          </div>
         </div>
 
-        <!--
-          Иллюстративные внешние фотографии.
-          Для своей подборки замените адреса src.
-          Например: src="images/look-1.jpg"
-        -->
-        <div class="moodboard">
-          <figure class="look reveal">
-            <div class="photo-frame">
-              <img
-                src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&amp;fit=crop&amp;w=650&amp;q=85"
-                alt="Женский образ с платьем — идея для праздничного наряда"
-                loading="lazy"
-                width="650"
-                height="975"
-              >
-            </div>
-            <figcaption>Лёгкие силуэты</figcaption>
+        <div class="collage">
+          <figure class="look-card reveal" style="--tone: #503a2e">
+            <svg
+              class="look-art"
+              viewBox="0 0 260 320"
+              role="img"
+              aria-label="Иллюстрация шоколадного костюма со светлой рубашкой и коричневыми туфлями"
+            >
+              <use href="#look-suit"></use>
+            </svg>
+
+            <figcaption>
+              <span class="look-title">Шоколад</span>
+              <span class="look-description">
+                Костюм глубокого коричневого оттенка,
+                светлая рубашка и кожаные аксессуары.
+              </span>
+            </figcaption>
           </figure>
 
-          <figure class="look reveal">
-            <div class="photo-frame">
-              <img
-                src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&amp;fit=crop&amp;w=650&amp;q=85"
-                alt="Платье как референс для выбора праздничного силуэта"
-                loading="lazy"
-                width="650"
-                height="975"
-              >
-            </div>
-            <figcaption>Женственные линии</figcaption>
+          <figure class="look-card reveal" style="--tone: #dccfbc">
+            <svg
+              class="look-art"
+              viewBox="0 0 260 320"
+              role="img"
+              aria-label="Иллюстрация платья-комбинации оттенка шампань с золотистыми аксессуарами"
+            >
+              <use href="#look-slip"></use>
+            </svg>
+
+            <figcaption>
+              <span class="look-title">Шампань</span>
+              <span class="look-description">
+                Струящееся платье-комбинация,
+                небольшой клатч и деликатное золото.
+              </span>
+            </figcaption>
           </figure>
 
-          <figure class="look reveal">
-            <div class="photo-frame">
-              <img
-                src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&amp;fit=crop&amp;w=650&amp;q=85"
-                alt="Образ с брюками — вдохновение для лаконичного наряда"
-                loading="lazy"
-                width="650"
-                height="975"
-              >
-            </div>
-            <figcaption>Лаконичный крой</figcaption>
+          <figure class="look-card reveal" style="--tone: #bf9c98">
+            <svg
+              class="look-art"
+              viewBox="0 0 260 320"
+              role="img"
+              aria-label="Иллюстрация платья пыльно-розового цвета с бежевой сумкой и туфлями"
+            >
+              <use href="#look-midi"></use>
+            </svg>
+
+            <figcaption>
+              <span class="look-title">Пыльная роза</span>
+              <span class="look-description">
+                Романтичное платье миди,
+                бежевые туфли и лаконичная сумочка.
+              </span>
+            </figcaption>
           </figure>
 
-          <figure class="look reveal">
-            <div class="photo-frame">
-              <img
-                src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&amp;fit=crop&amp;w=650&amp;q=85"
-                alt="Деталь одежды — референс фактуры и кроя"
-                loading="lazy"
-                width="650"
-                height="975"
-              >
-            </div>
-            <figcaption>Красивые фактуры</figcaption>
+          <figure class="look-card reveal" style="--tone: #9aa284">
+            <svg
+              class="look-art"
+              viewBox="0 0 260 320"
+              role="img"
+              aria-label="Иллюстрация шалфейного костюма со светлой рубашкой и коричневыми аксессуарами"
+            >
+              <use href="#look-suit"></use>
+            </svg>
+
+            <figcaption>
+              <span class="look-title">Шалфей</span>
+              <span class="look-description">
+                Костюм приглушённого зелёного оттенка,
+                молочная рубашка и тёплые детали.
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="look-card reveal" style="--tone: #f2dfa0">
+            <svg
+              class="look-art"
+              viewBox="0 0 260 320"
+              role="img"
+              aria-label="Иллюстрация сливочно-жёлтого платья с небольшим клатчем"
+            >
+              <use href="#look-midi"></use>
+            </svg>
+
+            <figcaption>
+              <span class="look-title">Сливочный</span>
+              <span class="look-description">
+                Нежное жёлтое платье,
+                золотистые украшения и светлые аксессуары.
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="look-card reveal" style="--tone: #650c21">
+            <svg
+              class="look-art"
+              viewBox="0 0 260 320"
+              role="img"
+              aria-label="Иллюстрация бордового платья-комбинации с золотистыми украшениями"
+            >
+              <use href="#look-slip"></use>
+            </svg>
+
+            <figcaption>
+              <span class="look-title">Бордо</span>
+              <span class="look-description">
+                Платье винного оттенка,
+                изящные украшения и небольшой клатч.
+              </span>
+            </figcaption>
           </figure>
         </div>
 
         <p class="dress-note reveal">
-          Фотографии — идеи силуэтов и деталей, а оттенки
-          подскажет палитра выше. Главное — ваше удобство
-          и хорошее настроение.
+          Коллаж — лишь подсказка для вдохновения,
+          а не строгие правила. Любой оттенок из палитры
+          можно выбрать и для платья, и для костюма.
+          Главное — чтобы вам было комфортно!
         </p>
       </div>
     </section>
@@ -819,7 +1028,7 @@
 
         <p class="rsvp-text reveal">
           Пожалуйста, заполните небольшую анкету
-          <span class="deadline">до 1 июня 2027 года</span>.
+          <strong>до 1 июня 2027 года</strong>.
           Ваш ответ поможет нам позаботиться
           о каждом госте.
         </p>
@@ -861,8 +1070,6 @@
         return;
       }
 
-      const elements = document.querySelectorAll(".reveal");
-
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -876,7 +1083,7 @@
 
       document.documentElement.classList.add("motion-ready");
 
-      elements.forEach((element) => {
+      document.querySelectorAll(".reveal").forEach((element) => {
         observer.observe(element);
       });
     })();
