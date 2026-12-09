@@ -16,7 +16,46 @@
     name="description"
     content="Приглашение на свадьбу Никиты и Любови — 7 июля 2027 года. Будем счастливы разделить этот день с вами!"
   >
+/* Белый текст с тонким коричневым контуром */
+body {
+  color: #fff;
+  -webkit-text-stroke: 0.6px #705333;
+  paint-order: stroke fill;
 
+  /* Запасной вариант для браузеров без поддержки контура */
+  text-shadow:
+    -0.5px -0.5px 0 #705333,
+     0.5px -0.5px 0 #705333,
+    -0.5px  0.5px 0 #705333,
+     0.5px  0.5px 0 #705333;
+}
+
+/* Переопределяем прежние цвета отдельных элементов */
+h1, h2, h3,
+.eyebrow,
+.ampersand,
+.hero-date,
+.hero-caption,
+.signature,
+.time,
+.event-note,
+.address,
+.color-name,
+.dress-note,
+.deadline,
+.form-link,
+.footer-names,
+.footer-date {
+  color: #fff;
+}
+
+/* Контур текста на кнопках */
+.button,
+.button:hover {
+  color: #fff;
+  -webkit-text-stroke: 0.6px #705333;
+  paint-order: stroke fill;
+}
   <style>
     /*
       ПОДКЛЮЧЕНИЕ ШРИФТА
