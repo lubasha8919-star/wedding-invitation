@@ -14,59 +14,14 @@
 
   <meta
     name="description"
-    content="Приглашение на свадьбу Никиты и Любови — 7 июля 2027 года. Будем счастливы разделить этот день с вами!"
+    content="Приглашение на свадьбу Никиты и Любови — 7 июля 2027 года."
   >
-/* Белый текст с тонким коричневым контуром */
-body {
-  color: #fff;
-  -webkit-text-stroke: 0.6px #705333;
-  paint-order: stroke fill;
 
-  /* Запасной вариант для браузеров без поддержки контура */
-  text-shadow:
-    -0.5px -0.5px 0 #705333,
-     0.5px -0.5px 0 #705333,
-    -0.5px  0.5px 0 #705333,
-     0.5px  0.5px 0 #705333;
-}
-
-/* Переопределяем прежние цвета отдельных элементов */
-h1, h2, h3,
-.eyebrow,
-.ampersand,
-.hero-date,
-.hero-caption,
-.signature,
-.time,
-.event-note,
-.address,
-.color-name,
-.dress-note,
-.deadline,
-.form-link,
-.footer-names,
-.footer-date {
-  color: #fff;
-}
-
-/* Контур текста на кнопках */
-.button,
-.button:hover {
-  color: #fff;
-  -webkit-text-stroke: 0.6px #705333;
-  paint-order: stroke fill;
-}
   <style>
     /*
-      ПОДКЛЮЧЕНИЕ ШРИФТА
-
       Файл Aquarelle.ttf должен находиться
-      в той же папке, что и index.html.
-
-      Название файла, включая регистр букв,
-      должно точно совпадать.
+      рядом с файлом index.html.
     */
-
     @font-face {
       font-family: "Aquarelle";
       src: url("./Aquarelle.ttf") format("truetype");
@@ -77,8 +32,6 @@ h1, h2, h3,
 
     :root {
       --background: #eee3d3;
-      --paper: #fffcf5;
-      --text: #59432e;
       --heading: #705333;
       --muted: #796344;
       --gold: #96794d;
@@ -98,12 +51,23 @@ h1, h2, h3,
     body {
       margin: 0;
       background: var(--background);
-      color: var(--text);
+      color: #fff;
       font-family: var(--font);
       font-size: 25px;
       font-weight: 400;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
+
+      /* Белый текст с коричневым контуром */
+      -webkit-text-stroke: 0.6px #705333;
+      paint-order: stroke fill;
+
+      /* Запасной контур для других браузеров */
+      text-shadow:
+        -0.5px -0.5px 0 #705333,
+         0.5px -0.5px 0 #705333,
+        -0.5px  0.5px 0 #705333,
+         0.5px  0.5px 0 #705333;
     }
 
     h1,
@@ -128,7 +92,7 @@ h1, h2, h3,
     h1,
     h2,
     h3 {
-      color: var(--heading);
+      color: #fff;
       line-height: 1.35;
     }
 
@@ -146,7 +110,7 @@ h1, h2, h3,
       margin-bottom: 20px;
     }
 
-    /* Общий фон */
+    /* Общий атласный фон */
 
     .page {
       position: relative;
@@ -161,11 +125,6 @@ h1, h2, h3,
         ),
         var(--background);
     }
-
-    /*
-      Декоративные переливы:
-      имитация мягких складок атласа.
-    */
 
     .page::before {
       content: "";
@@ -199,7 +158,7 @@ h1, h2, h3,
       background-position: center top;
     }
 
-    /* Тонкая рамка по краям всей страницы */
+    /* Золотистая рамка */
 
     .page::after {
       content: "";
@@ -222,7 +181,7 @@ h1, h2, h3,
 
     .eyebrow {
       margin-bottom: 22px;
-      color: var(--muted);
+      color: #fff;
       font-size: 24px;
       line-height: 1.6;
     }
@@ -250,7 +209,7 @@ h1, h2, h3,
     .ampersand {
       display: block;
       margin: -5px 0;
-      color: var(--gold);
+      color: #fff;
       font-size: .43em;
       line-height: 1.2;
     }
@@ -261,7 +220,8 @@ h1, h2, h3,
       padding: 18px 8px;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      color: var(--heading);
+
+      color: #fff;
       font-size: clamp(35px, 6.7vw, 62px);
       line-height: 1.45;
       white-space: nowrap;
@@ -270,7 +230,7 @@ h1, h2, h3,
     .hero-caption {
       max-width: 500px;
       margin: 28px auto 0;
-      color: var(--muted);
+      color: #fff;
       font-size: 29px;
       line-height: 1.6;
     }
@@ -285,12 +245,15 @@ h1, h2, h3,
 
       border: 1px solid #82653f;
       background: #82653f;
-      color: #fffaf0;
+      color: #fff;
 
       font-size: 25px;
       line-height: 1.5;
       text-align: center;
       text-decoration: none;
+
+      -webkit-text-stroke: 0.6px #705333;
+      paint-order: stroke fill;
 
       transition:
         background .25s ease,
@@ -299,7 +262,7 @@ h1, h2, h3,
 
     .button:hover {
       background: #fffaf0;
-      color: var(--heading);
+      color: #fff;
     }
 
     /* Основные разделы */
@@ -335,7 +298,7 @@ h1, h2, h3,
 
     .signature {
       margin: 30px 0 0;
-      color: var(--heading);
+      color: #fff;
       font-size: 33px;
       line-height: 1.6;
     }
@@ -386,7 +349,7 @@ h1, h2, h3,
 
     .time {
       padding-top: 3px;
-      color: var(--heading);
+      color: #fff;
       font-size: 34px;
       line-height: 1.5;
       white-space: nowrap;
@@ -394,12 +357,13 @@ h1, h2, h3,
 
     .event-title {
       margin-bottom: 8px;
+      color: #fff;
       font-size: 34px;
     }
 
     .event-note {
       margin: 0;
-      color: var(--muted);
+      color: #fff;
       font-size: 23px;
       line-height: 1.7;
     }
@@ -426,12 +390,13 @@ h1, h2, h3,
 
     .place-card h3 {
       margin-bottom: 18px;
+      color: #fff;
       font-size: clamp(49px, 8vw, 70px);
     }
 
     .address {
       margin-bottom: 30px;
-      color: var(--muted);
+      color: #fff;
       font-size: 28px;
       font-style: normal;
       line-height: 1.7;
@@ -468,6 +433,7 @@ h1, h2, h3,
     }
 
     .color-name {
+      color: #fff;
       font-size: 23px;
       line-height: 1.5;
       overflow-wrap: break-word;
@@ -476,7 +442,7 @@ h1, h2, h3,
     .dress-note {
       max-width: 570px;
       margin: 35px auto 0;
-      color: var(--muted);
+      color: #fff;
       font-size: 23px;
       text-align: center;
     }
@@ -492,7 +458,7 @@ h1, h2, h3,
     .deadline {
       display: block;
       margin: 12px 0;
-      color: var(--heading);
+      color: #fff;
       font-size: 32px;
     }
 
@@ -513,7 +479,7 @@ h1, h2, h3,
 
     .form-link {
       margin: 25px 0 0;
-      color: var(--muted);
+      color: #fff;
       font-size: 23px;
       text-align: center;
     }
@@ -525,14 +491,14 @@ h1, h2, h3,
 
     .footer-names {
       margin-bottom: 12px;
-      color: var(--heading);
+      color: #fff;
       font-size: clamp(35px, 6vw, 49px);
       line-height: 1.5;
     }
 
     .footer-date {
       margin: 0;
-      color: var(--muted);
+      color: #fff;
       font-size: 29px;
     }
 
@@ -904,50 +870,32 @@ h1, h2, h3,
 
             <div class="palette reveal">
 
-              <div
-                class="color-item"
-                style="--tone: #553d2e"
-              >
+              <div class="color-item" style="--tone: #553d2e">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Шоколадный</div>
               </div>
 
-              <div
-                class="color-item"
-                style="--tone: #dccfbc"
-              >
+              <div class="color-item" style="--tone: #dccfbc">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Шампань</div>
               </div>
 
-              <div
-                class="color-item"
-                style="--tone: #bf9c98"
-              >
+              <div class="color-item" style="--tone: #bf9c98">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Пыльная роза</div>
               </div>
 
-              <div
-                class="color-item"
-                style="--tone: #9aa284"
-              >
+              <div class="color-item" style="--tone: #9aa284">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Шалфейный</div>
               </div>
 
-              <div
-                class="color-item"
-                style="--tone: #f2dfa0"
-              >
+              <div class="color-item" style="--tone: #f2dfa0">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Сливочно-жёлтый</div>
               </div>
 
-              <div
-                class="color-item"
-                style="--tone: #650c21"
-              >
+              <div class="color-item" style="--tone: #650c21">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Бордовый</div>
               </div>
@@ -1045,15 +993,11 @@ h1, h2, h3,
         }
       );
 
-      document.documentElement.classList.add(
-        "motion-ready"
-      );
+      document.documentElement.classList.add("motion-ready");
 
-      document.querySelectorAll(".reveal").forEach(
-        (element) => {
-          observer.observe(element);
-        }
-      );
+      document.querySelectorAll(".reveal").forEach((element) => {
+        observer.observe(element);
+      });
     })();
   </script>
 </body>
