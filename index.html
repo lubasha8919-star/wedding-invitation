@@ -19,9 +19,23 @@
 
   <style>
     /*
+      ПОДКЛЮЧЕНИЕ ШРИФТА
+
+      Файл Aquarelle.ttf должен находиться
+      в той же папке, что и index.html.
+
+      Название файла, включая регистр букв,
+      должно точно совпадать.
     */
 
-    
+    @font-face {
+      font-family: "Aquarelle";
+      src: url("./Aquarelle.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --background: #eee3d3;
       --paper: #fffcf5;
@@ -51,7 +65,6 @@
       font-weight: 400;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
-    
     }
 
     h1,
@@ -209,7 +222,6 @@
       padding: 18px 8px;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-
       color: var(--heading);
       font-size: clamp(35px, 6.7vw, 62px);
       line-height: 1.45;
