@@ -2,12 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#eee3d3">
 
   <title>Никита и Любовь — 07.07.2027</title>
@@ -19,8 +14,8 @@
 
   <style>
     /*
-      Файл Aquarelle.ttf должен находиться
-      рядом с файлом index.html.
+      Файл Aquarelle.ttf должен находиться рядом
+      с index.html на GitHub.
     */
     @font-face {
       font-family: "Aquarelle";
@@ -32,10 +27,8 @@
 
     :root {
       --background: #eee3d3;
-      --heading: #705333;
-      --muted: #796344;
-      --gold: #96794d;
-      --line: rgba(147, 119, 70, .36);
+      --burgundy: #650c21;
+      --line: rgba(101, 12, 33, .38);
       --font: "Aquarelle", Georgia, "Times New Roman", serif;
     }
 
@@ -58,40 +51,30 @@
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
 
-      /* Белый текст с коричневым контуром */
-      -webkit-text-stroke: 0.6px #705333;
+      /* Белый текст с глубоким бордовым контуром */
+      -webkit-text-stroke: 0.6px var(--burgundy);
       paint-order: stroke fill;
 
-      /* Запасной контур для других браузеров */
+      /* Запасной контур */
       text-shadow:
-        -0.5px -0.5px 0 #705333,
-         0.5px -0.5px 0 #705333,
-        -0.5px  0.5px 0 #705333,
-         0.5px  0.5px 0 #705333;
+        -0.5px -0.5px 0 #650c21,
+         0.5px -0.5px 0 #650c21,
+        -0.5px  0.5px 0 #650c21,
+         0.5px  0.5px 0 #650c21;
     }
 
-    h1,
-    h2,
-    h3,
-    p {
+    h1, h2, h3, p {
       margin-top: 0;
     }
 
-    h1,
-    h2,
-    h3,
-    button,
-    input,
-    select,
-    textarea {
+    h1, h2, h3,
+    button, input, select, textarea {
       font-family: var(--font);
       font-weight: 400;
       font-style: normal;
     }
 
-    h1,
-    h2,
-    h3 {
+    h1, h2, h3 {
       color: #fff;
       line-height: 1.35;
     }
@@ -102,7 +85,7 @@
     }
 
     a:focus-visible {
-      outline: 2px solid var(--gold);
+      outline: 2px solid var(--burgundy);
       outline-offset: 6px;
     }
 
@@ -110,13 +93,12 @@
       margin-bottom: 20px;
     }
 
-    /* Общий атласный фон */
+    /* Светлый фон с атласными переливами */
 
     .page {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-
       background:
         radial-gradient(
           ellipse at 48% 15%,
@@ -158,14 +140,14 @@
       background-position: center top;
     }
 
-    /* Золотистая рамка */
+    /* Бордовая рамка по краям страницы */
 
     .page::after {
       content: "";
       position: absolute;
       inset: 22px;
       z-index: -1;
-      border: 1px solid rgba(147, 119, 70, .58);
+      border: 1px solid rgba(101, 12, 33, .45);
       pointer-events: none;
     }
 
@@ -220,7 +202,6 @@
       padding: 18px 8px;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-
       color: #fff;
       font-size: clamp(35px, 6.7vw, 62px);
       line-height: 1.45;
@@ -243,8 +224,8 @@
       max-width: 100%;
       padding: 13px 27px;
 
-      border: 1px solid #82653f;
-      background: #82653f;
+      border: 1px solid var(--burgundy);
+      background: var(--burgundy);
       color: #fff;
 
       font-size: 25px;
@@ -252,7 +233,7 @@
       text-align: center;
       text-decoration: none;
 
-      -webkit-text-stroke: 0.6px #705333;
+      -webkit-text-stroke: 0.6px var(--burgundy);
       paint-order: stroke fill;
 
       transition:
@@ -265,7 +246,7 @@
       color: #fff;
     }
 
-    /* Основные разделы */
+    /* Основные блоки */
 
     section {
       padding: 75px 0;
@@ -311,7 +292,7 @@
       justify-content: center;
       gap: 16px;
       margin-bottom: 25px;
-      color: var(--gold);
+      color: var(--burgundy);
     }
 
     .ornament::before,
@@ -368,7 +349,7 @@
       line-height: 1.7;
     }
 
-    /* Место проведения */
+    /* Место встречи */
 
     .place-card {
       position: relative;
@@ -426,7 +407,7 @@
       width: 76px;
       height: 76px;
       margin: 0 auto 15px;
-      border: 1px solid rgba(112, 83, 51, .25);
+      border: 1px solid rgba(101, 12, 33, .25);
       border-radius: 50%;
       background: var(--tone);
       box-shadow: 0 0 0 5px rgba(255, 252, 245, .65);
@@ -502,7 +483,7 @@
       font-size: 29px;
     }
 
-    /* Мягкое появление текста */
+    /* Мягкое появление */
 
     .motion-ready .reveal {
       opacity: 0;
@@ -517,7 +498,7 @@
       transform: translateY(0);
     }
 
-    /* Телефоны */
+    /* Оформление на телефонах */
 
     @media (max-width: 600px) {
       body {
@@ -633,8 +614,6 @@
       }
     }
 
-    /* Отключение анимации по настройкам устройства */
-
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -705,18 +684,9 @@
                   stroke-linejoin="round"
                 >
                   <path d="M8 28Q30 25 51 8"/>
-
-                  <path
-                    d="M22 24Q10 10 24 12Q31 16 22 24Z"
-                  />
-
-                  <path
-                    d="M33 18Q27 3 39 7Q44 12 33 18Z"
-                  />
-
-                  <path
-                    d="M27 22Q43 30 45 20Q38 15 27 22Z"
-                  />
+                  <path d="M22 24Q10 10 24 12Q31 16 22 24Z"/>
+                  <path d="M33 18Q27 3 39 7Q44 12 33 18Z"/>
+                  <path d="M27 22Q43 30 45 20Q38 15 27 22Z"/>
                 </g>
               </svg>
             </div>
@@ -764,10 +734,7 @@
           <div class="timeline panel">
 
             <div class="timeline-item reveal">
-              <time
-                class="time"
-                datetime="2027-07-07T15:30"
-              >
+              <time class="time" datetime="2027-07-07T15:30">
                 15:30
               </time>
 
@@ -782,10 +749,7 @@
             </div>
 
             <div class="timeline-item reveal">
-              <time
-                class="time"
-                datetime="2027-07-07T16:00"
-              >
+              <time class="time" datetime="2027-07-07T16:00">
                 16:00
               </time>
 
@@ -802,10 +766,7 @@
             </div>
 
             <div class="timeline-item reveal">
-              <time
-                class="time"
-                datetime="2027-07-07T22:00"
-              >
+              <time class="time" datetime="2027-07-07T22:00">
                 22:00
               </time>
 
