@@ -83,7 +83,7 @@
       margin-bottom: 20px;
     }
 
-    /* Светлый фон с мягкими атласными переливами */
+    /* Светлый фон с атласными переливами */
 
     .page {
       position: relative;
@@ -149,10 +149,14 @@
       margin-inline: auto;
     }
 
+    /*
+      Подписи над заголовками:
+      увеличены до размера основного текста.
+    */
     .eyebrow {
       margin-bottom: 22px;
       color: var(--text);
-      font-size: 16px;
+      font-size: 20px;
       line-height: 1.6;
     }
 
@@ -280,7 +284,7 @@
       line-height: 1.6;
     }
 
-    /* Плавные декоративные переходы между разделами */
+    /* Декоративные переходы между разделами */
 
     .section-divider {
       display: flex;
@@ -535,7 +539,7 @@
       font-size: 29px;
     }
 
-    /* Плавное появление разделов */
+    /* Плавное появление элементов */
 
     .motion-ready .reveal {
       opacity: 0;
@@ -707,7 +711,7 @@
       }
 
       .eyebrow {
-        font-size: 15px;
+        font-size: 19px;
       }
 
       .hero h1 {
@@ -806,8 +810,6 @@
         font-size: 17px;
       }
     }
-
-    /* Уважение системной настройки уменьшения анимации */
 
     @media (prefers-reduced-motion: reduce) {
       html {
@@ -1173,10 +1175,6 @@
 
       if (mapLink && magicOverlay && !reducedMotion) {
         mapLink.addEventListener("click", (event) => {
-          /*
-            Обычное поведение сохраняется при открытии ссылки
-            с помощью Command, Control, Shift или Alt.
-          */
           if (
             event.metaKey ||
             event.ctrlKey ||
@@ -1190,19 +1188,11 @@
           event.preventDefault();
           magicOverlay.classList.add("active");
 
-          /*
-            Переход в этой же вкладке после анимации —
-            так браузер не заблокирует открытие карты.
-          */
           window.setTimeout(() => {
             window.location.href = mapLink.href;
           }, 1400);
         });
 
-        /*
-          Если пользователь вернётся со страницы карты,
-          убираем волшебный экран.
-        */
         window.addEventListener("pageshow", () => {
           magicOverlay.classList.remove("active");
         });
