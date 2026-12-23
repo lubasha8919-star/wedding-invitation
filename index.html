@@ -68,7 +68,7 @@
 
     .eyebrow { margin-bottom: 22px; color: var(--text); font-size: 20px; line-height: 1.6; }
 
-    /* === ВВОДНАЯ СТРАНИЦА ПРИГЛАШЕНИЯ (видео + кнопка) === */
+    /* === ВВОДНАЯ СТРАНИЦА (видео + кнопка) === */
     .intro-screen {
       min-height: 100svh;
       display: flex;
@@ -87,7 +87,6 @@
       z-index: -2;
     }
 
-    /* Видео как фон входа */
     .intro-screen video {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -97,11 +96,8 @@
       transition: opacity 1.2s ease;
     }
 
-    .intro-screen.active video {
-      opacity: 0;
-    }
+    .intro-screen.active video { opacity: 0; }
 
-    /* Волшебная кнопка «Открыть приглашение» */
     .intro-screen .button {
       display: inline-flex;
       align-items: center;
@@ -128,7 +124,7 @@
       box-shadow: 0 0 0 6px rgba(101,12,33,0.08);
     }
 
-    /* === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ === */
+    /* === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ (с именами Никита & Любовь) === */
     .invitation-page {
       min-height: 100svh;
       display: flex;
@@ -154,11 +150,7 @@
       color: var(--burgundy);
     }
 
-    .invitation-page .name {
-      display: block;
-      margin: -8px 0;
-    }
-
+    .invitation-page .name { display: block; margin: -8px 0; }
     .invitation-page .ampersand {
       display: block;
       margin: -8px 0;
@@ -204,14 +196,11 @@
     }
 
     .invitation-page .hero-caption {
-      max-width: 500px;
-      margin: 28px auto 0;
-      color: var(--text);
-      font-size: 19px;
-      line-height: 1.7;
+      max-width: 500px; margin: 28px auto 0;
+      color: var(--text); font-size: 19px; line-height: 1.7;
     }
 
-    /* === ОСТАЛЬНЫЕ БЛОКИ === */
+    /* === ОСТАЛЬНЫЕ БЛОКИ (программа, место, дресс-код, анкета) === */
     section { padding: 75px 0; }
     .section-heading { margin-bottom: 32px; text-align: center; }
     .section-heading .eyebrow { margin-bottom: 10px; }
@@ -328,7 +317,7 @@
 <body>
   <div class="page">
 
-    <!-- === ВВОДНАЯ СТРАНИЦА (видео + кнопка «Открыть») === */
+    <!-- === ВВОДНАЯ СТРАНИЦА (видео + кнопка) === -->
     <div class="intro-screen" id="introScreen">
       <video autoplay loop muted playsinline>
         <source src="https://v1.pinimg.com/videos/iht/hls/97/1e/e5/971ee54dbb9c4e7ca709c3cf0c0d543c.m3u8" type="video/mp4">
@@ -339,7 +328,7 @@
       </div>
     </div>
 
-    <!-- === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ === */
+    <!-- === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ (с именами Никита & Любовь) === -->
     <div id="invitation" class="invitation-page">
       <div>
         <p class="eyebrow reveal from-left">Приглашение на нашу свадьбу</p>
@@ -459,104 +448,4 @@
           </div>
           <p class="rsvp-text reveal from-left">Пожалуйста, заполните небольшую анкету <span class="deadline">до 1 июня 2027 года</span>. Ваш ответ поможет нам позаботиться о каждом госте.</p>
           <div class="form-wrap">
-            <iframe title="Анкета гостя на свадьбу Никиты и Любови" src="https://docs.google.com/forms/d/e/1FAIpQLSeVO6vHlJbaPf-M5I9mbHattFIDDMarxaJT8ucuWPK_8oY_lg/viewform?embedded=true" width="640" height="1427" loading="lazy">Загрузка анкеты…</iframe>
-          </div>
-          <p class="form-link reveal from-right">Если анкета не отображается, <a href="https://docs.google.com/forms/d/e/1FAIpQLSeVO6vHlJbaPf-M5I9mbHattFIDDMarxaJT8ucuWPK_8oY_lg/viewform" target="_blank" rel="noopener noreferrer">откройте её в отдельной вкладке</a>.</p>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p class="footer-names reveal from-left">Никита &amp; Любовь</p>
-      <p class="footer-date reveal from-right">07 · 07 · 2027</p>
-    </footer>
-
-  </div>
-
-  <!-- Волшебный экран к карте -->
-  <div class="magic-overlay" aria-hidden="true">
-    <div class="sparkles">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="magic-content">
-      <span class="magic-star">✦</span>
-      <p class="magic-text">Магия начинается…</p>
-    </div>
-  </div>
-
-  <script>
-    (() => {
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (!reducedMotion && "IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
-
-        document.documentElement.classList.add("motion-ready");
-        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-      }
-
-      /* Волшебный переход к карте */
-      const mapLink = document.querySelector(".magic-link");
-      const magicOverlay = document.querySelector(".magic-overlay");
-      if (mapLink && magicOverlay && !reducedMotion) {
-        mapLink.addEventListener("click", event => {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-          event.preventDefault();
-          magicOverlay.classList.add("active");
-          window.setTimeout(() => { window.location.href = mapLink.href; }, 1400);
-        });
-        window.addEventListener("pageshow", () => magicOverlay.classList.remove("active"));
-      }
-
-      /* Волшебный вход: кнопка появляется по нажатию на видео */
-      const introScreen = document.getElementById('introScreen');
-      const enterButton = document.getElementById('enterButton');
-      const magicText = document.getElementById('magicText');
-
-      let videoPlayed = false;
-
-      introScreen.addEventListener('click', () => {
-        if (!videoPlayed) {
-          introScreen.querySelector('video').play();
-          videoPlayed = true;
-        }
-
-        // Показываем кнопку после клика
-        enterButton.style.opacity = '1';
-        enterButton.style.transform = 'translateY(0)';
-      });
-
-      enterButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-
-        // Убираем кнопку
-        enterButton.style.opacity = '0';
-        enterButton.style.transform = 'translateY(30px)';
-
-        // Показываем первую страницу приглашения
-        const invitationPage = document.getElementById('invitation');
-        if (invitationPage) {
-          invitationPage.classList.add('visible');
-
-          // Волшебное проявление текста на первой странице (хаотично, с задержкой)
-          const letters = invitationPage.querySelectorAll('span');
-          letters.forEach((letter, i) => {
-            setTimeout(() => {
-              letter.style.opacity = '1';
-              letter.style.transform = 'translateY(-18px) scale(1.15)';
-            }, i * 280 + 600);
-          });
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+            <iframe title="Анкета гостя на свадьбу Никиты и Любови" src
