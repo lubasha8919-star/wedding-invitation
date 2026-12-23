@@ -68,7 +68,7 @@
 
     .eyebrow { margin-bottom: 22px; color: var(--text); font-size: 20px; line-height: 1.6; }
 
-    /* === ВВОДНАЯ СТРАНИЦА ПРИГЛАШЕНИЯ (видео как анимация открытие письма) === */
+    /* === ВВОДНАЯ СТРАНИЦА ПРИГЛАШЕНИЯ (видео + кнопка) === */
     .intro-screen {
       min-height: 100svh;
       display: flex;
@@ -101,37 +101,7 @@
       opacity: 0;
     }
 
-    .intro-screen h1 {
-      font-size: clamp(92px, 14vw, 210px);
-      line-height: 0.85;
-      margin: 0 0 30px;
-      font-family: var(--title-font);
-      font-weight: 400;
-      color: var(--burgundy);
-      position: relative;
-      display: inline-block;
-      z-index: 2;
-      transition: all 2.8s cubic-bezier(0.23, 1, 0.32, 1);
-      opacity: 0;
-    }
-
-    .intro-screen .name {
-      display: block;
-      margin: -12px 0;
-      font-size: 0.78em;
-      transition: all 2.8s cubic-bezier(0.23, 1, 0.32, 1);
-      opacity: 0;
-    }
-
-    .intro-screen .ampersand {
-      display: block;
-      margin: -12px 0;
-      font-size: 0.68em;
-      color: var(--burgundy);
-      transition: all 2.8s cubic-bezier(0.23, 1, 0.32, 1);
-      opacity: 0;
-    }
-
+    /* Волшебная кнопка «Открыть приглашение» */
     .intro-screen .button {
       display: inline-flex;
       align-items: center;
@@ -148,12 +118,14 @@
       text-decoration: none;
       transition: all .3s ease;
       z-index: 2;
+      box-shadow: 0 0 0 6px rgba(101,12,33,0.12);
     }
 
     .intro-screen .button:hover {
       background: #fffaf0;
       color: var(--burgundy);
       transform: translateY(-3px);
+      box-shadow: 0 0 0 6px rgba(101,12,33,0.08);
     }
 
     /* === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ === */
@@ -286,7 +258,7 @@
     .footer-date { margin: 0; color: var(--burgundy); font-family: var(--title-font); font-size: 29px; }
 
     /* Плавное появление */
-    .motion-ready .reveal { opacity: 0; transition: opacity 1.8s ease, transform 1.8s cubic-bezier(0.23,1,0.32,1); }
+    .motion-ready .reveal { opacity: 0; transition: opacity 2s ease, transform 2s cubic-bezier(0.23,1,0.32,1); }
     .motion-ready .from-left { transform: translateX(-45px); }
     .motion-ready .from-right { transform: translateX(45px); }
     .motion-ready .reveal.visible { opacity: 1; transform: translateX(0); }
@@ -356,30 +328,18 @@
 <body>
   <div class="page">
 
-    <!-- === ВВОДНАЯ СТРАНИЦА (видео как открытие письма) === -->
+    <!-- === ВВОДНАЯ СТРАНИЦА (видео + кнопка «Открыть») === */
     <div class="intro-screen" id="introScreen">
       <video autoplay loop muted playsinline>
         <source src="https://v1.pinimg.com/videos/iht/hls/97/1e/e5/971ee54dbb9c4e7ca709c3cf0c0d543c.m3u8" type="video/mp4">
       </video>
 
       <div id="magicText">
-        <h1 class="reveal from-right">
-          <span class="name">N</span>
-          <span class="ampersand">&amp;</span>
-          <span class="name">L</span>
-        </h1>
-
-        <div class="reveal from-left">
-          <div class="date">07 · 07 · 2027</div>
-        </div>
-
-        <div class="reveal from-right">
-          <a class="button" id="enterButton">Открыть приглашение</a>
-        </div>
+        <a class="button" id="enterButton">Открыть приглашение</a>
       </div>
     </div>
 
-    <!-- === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ === -->
+    <!-- === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ === */
     <div id="invitation" class="invitation-page">
       <div>
         <p class="eyebrow reveal from-left">Приглашение на нашу свадьбу</p>
@@ -555,38 +515,47 @@
         window.addEventListener("pageshow", () => magicOverlay.classList.remove("active"));
       }
 
-      /* Автоматическое появление первой страницы после видео */
+      /* Волшебный вход: кнопка появляется по нажатию на видео */
       const introScreen = document.getElementById('introScreen');
-      const invitationPage = document.getElementById('invitation');
+      const enterButton = document.getElementById('enterButton');
       const magicText = document.getElementById('magicText');
 
-      if (introScreen && invitationPage && magicText) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              invitationPage.classList.add('visible');
+      let videoPlayed = false;
 
-              // Волшебное проявление букв N & L
-              const letters = document.querySelectorAll('#magicText span');
-              letters.forEach((letter, i) => {
-                setTimeout(() => {
-                  letter.style.opacity = '1';
-                  letter.style.transform = 'translateY(-15px) scale(1.2)';
-                }, i * 220 + 800);
-              });
+      introScreen.addEventListener('click', () => {
+        if (!videoPlayed) {
+          introScreen.querySelector('video').play();
+          videoPlayed = true;
+        }
 
-              // Убираем видео после появления текста
-              setTimeout(() => {
-                introScreen.querySelector('video').style.opacity = '0';
-              }, 2200);
+        // Показываем кнопку после клика
+        enterButton.style.opacity = '1';
+        enterButton.style.transform = 'translateY(0)';
+      });
 
-              observer.unobserve(entry.target);
-            }
+      enterButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        // Убираем кнопку
+        enterButton.style.opacity = '0';
+        enterButton.style.transform = 'translateY(30px)';
+
+        // Показываем первую страницу приглашения
+        const invitationPage = document.getElementById('invitation');
+        if (invitationPage) {
+          invitationPage.classList.add('visible');
+
+          // Волшебное проявление текста на первой странице (хаотично, с задержкой)
+          const letters = invitationPage.querySelectorAll('span');
+          letters.forEach((letter, i) => {
+            setTimeout(() => {
+              letter.style.opacity = '1';
+              letter.style.transform = 'translateY(-18px) scale(1.15)';
+            }, i * 280 + 600);
           });
-        }, { threshold: 0.65 });
-
-        observer.observe(introScreen);
-      }
+        }
+      });
     })();
   </script>
 </body>
