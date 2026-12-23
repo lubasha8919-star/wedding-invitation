@@ -68,7 +68,7 @@
 
     .eyebrow { margin-bottom: 22px; color: var(--text); font-size: 20px; line-height: 1.6; }
 
-    /* === ВВОДНОЕ ЭКРАН ПРИГЛАШЕНИЯ (открытие письма) === */
+    /* === ВВОДНАЯ СТРАНИЦА ПРИГЛАШЕНИЯ (открытие письма) === */
     .intro-screen {
       min-height: 100svh;
       display: flex;
@@ -182,7 +182,90 @@
       transform: translateY(-3px);
     }
 
-    /* === ОСТАЛЬНЫЕ БЛОКИ (как раньше) === */
+    /* === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ (титульная) === */
+    .invitation-page {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .invitation-page.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .invitation-page h1 {
+      font-size: clamp(70px, 12vw, 128px);
+      line-height: 0.92;
+      margin: 20px 0 30px;
+      font-family: var(--title-font);
+      color: var(--burgundy);
+    }
+
+    .invitation-page .name {
+      display: block;
+      margin: -8px 0;
+    }
+
+    .invitation-page .ampersand {
+      display: block;
+      margin: -8px 0;
+      color: var(--burgundy);
+      font-size: 0.48em;
+    }
+
+    .invitation-page .hero-date {
+      display: inline-block;
+      margin-bottom: 30px;
+      padding: 18px 8px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--burgundy);
+      font-family: var(--title-font);
+      font-size: clamp(35px, 6.7vw, 62px);
+      line-height: 1.45;
+    }
+
+    .invitation-page .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      max-width: 100%;
+      padding: 13px 27px;
+      border: 1px solid var(--burgundy);
+      background: var(--burgundy);
+      color: #fff;
+      font-family: var(--body-font);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+      text-decoration: none;
+      transition: all .3s ease;
+    }
+
+    .invitation-page .button:hover {
+      background: #fffaf0;
+      color: var(--burgundy);
+      transform: translateY(-3px);
+    }
+
+    .invitation-page .hero-caption {
+      max-width: 500px;
+      margin: 28px auto 0;
+      color: var(--text);
+      font-size: 19px;
+      line-height: 1.7;
+    }
+
+    /* === ОСТАЛЬНЫЕ БЛОКИ === */
     section { padding: 75px 0; }
     .section-heading { margin-bottom: 32px; text-align: center; }
     .section-heading .eyebrow { margin-bottom: 10px; }
@@ -229,7 +312,7 @@
     .footer-date { margin: 0; color: var(--burgundy); font-family: var(--title-font); font-size: 29px; }
 
     /* Плавное появление */
-    .motion-ready .reveal { opacity: 0; transition: opacity 1s ease, transform 1s cubic-bezier(0.22,1,0.36,1); }
+    .motion-ready .reveal { opacity: 0; transition: opacity 1s ease, transform 1s cubic-bezier(0.23,1,0.32,1); }
     .motion-ready .from-left { transform: translateX(-45px); }
     .motion-ready .from-right { transform: translateX(45px); }
     .motion-ready .reveal.visible { opacity: 1; transform: translateX(0); }
@@ -257,6 +340,8 @@
     @media (max-width: 600px) {
       body { font-size: 18px; }
       .container { width: calc(100% - 44px); }
+      .intro-screen { padding: 60px 20px; }
+      .invitation-page { padding: 60px 20px; }
       .hero { padding: 60px 0; }
       .hero h1 { font-size: clamp(65px,16vw,95px); }
       .hero-date { font-size: clamp(31px,8vw,46px); padding-inline: 2px; }
@@ -322,8 +407,8 @@
       </div>
     </div>
 
-    <!-- === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ (после волны) === -->
-    <div id="invitation" class="intro-screen">
+    <!-- === ПЕРВАЯ СТРАНИЦА ПРИГЛАШЕНИЯ (титульная) === -->
+    <div id="invitation" class="invitation-page">
       <div>
         <p class="eyebrow reveal from-left">Приглашение на нашу свадьбу</p>
 
@@ -496,6 +581,23 @@
           window.setTimeout(() => { window.location.href = mapLink.href; }, 1400);
         });
         window.addEventListener("pageshow", () => magicOverlay.classList.remove("active"));
+      }
+
+      /* Автоматическое появление первой страницы приглашения после волн */
+      const introScreen = document.querySelector('.intro-screen');
+      const invitationPage = document.querySelector('.invitation-page');
+
+      if (introScreen && invitationPage) {
+        const introObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              invitationPage.classList.add('visible');
+              introObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.6 });
+
+        introObserver.observe(introScreen);
       }
     })();
   </script>
