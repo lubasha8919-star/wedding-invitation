@@ -14,7 +14,8 @@
 
   <style>
     /*
-      Файл шрифта должен находиться рядом с index.html.
+      Файл JulyMagicFont-ExtraBold.ttf должен находиться
+      рядом с файлом index.html.
     */
     @font-face {
       font-family: "July Magic";
@@ -73,13 +74,12 @@
       text-underline-offset: 5px;
     }
 
-    a:focus-visible,
-    button:focus-visible {
+    a:focus-visible {
       outline: 3px solid #a7754d;
       outline-offset: 5px;
     }
 
-    /* Фон: изображение видно целиком на любом экране */
+    /* Фон показывается целиком, без обрезки */
 
     .background-image {
       position: fixed;
@@ -123,74 +123,7 @@
       line-height: 1.6;
     }
 
-    /* Начальный экран с видео */
-
-    .video-screen {
-      position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: #23171a;
-      color: #fff;
-    }
-
-    .video-screen video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-
-      /*
-        Видео также показывается целиком.
-        По краям могут оставаться тёмные поля.
-      */
-      object-fit: contain;
-      background: #23171a;
-    }
-
-    .video-controls {
-      position: absolute;
-      left: 20px;
-      right: 20px;
-      bottom: max(30px, env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-    }
-
-    .video-message {
-      max-width: 480px;
-      margin: 0;
-      padding: 7px 13px;
-      border-radius: 4px;
-      background: rgba(20, 12, 15, 0.78);
-      color: #fff;
-      font-size: 15px;
-      line-height: 1.5;
-    }
-
-    .video-button {
-      min-height: 48px;
-      padding: 11px 20px;
-      border: 1px solid #fff4df;
-      border-radius: 2px;
-      background: rgba(60, 20, 29, 0.88);
-      color: #fff;
-      font: 700 16px/1.4 var(--body-font);
-      cursor: pointer;
-    }
-
-    .video-button:hover {
-      background: #fffaf0;
-      color: var(--burgundy);
-    }
-
-    /* Первый экран приглашения */
+    /* Титульная страница */
 
     .hero {
       min-height: 100vh;
@@ -407,20 +340,29 @@
 
     .dress-description {
       max-width: 620px;
-      margin: 0 auto 35px;
+      margin: 0 auto 20px;
       font-size: 20px;
+      text-align: center;
+    }
+
+    .dress-hint {
+      max-width: 620px;
+      margin: 0 auto 35px;
+      font-size: 16px;
+      line-height: 1.6;
       text-align: center;
     }
 
     .palette {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px 18px;
+      gap: 38px 18px;
       max-width: 620px;
       margin-inline: auto;
     }
 
     .color-item {
+      min-width: 0;
       text-align: center;
     }
 
@@ -448,9 +390,30 @@
     }
 
     .color-name {
+      margin-bottom: 10px;
       font-size: 18px;
       line-height: 1.5;
       overflow-wrap: break-word;
+    }
+
+    .outfit-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .outfit-links a {
+      display: inline-block;
+      color: var(--burgundy);
+      font-size: 15px;
+      line-height: 1.4;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .outfit-links a:hover {
+      color: #9c4055;
     }
 
     .dress-note {
@@ -633,13 +596,27 @@
     .sparkles span:nth-child(8) { top: 47%; left: 90%; animation-delay: 0.15s; }
 
     @keyframes sparkle {
-      from { opacity: 0.25; transform: scale(0.5); }
-      to { opacity: 1; transform: scale(1.5); }
+      from {
+        opacity: 0.25;
+        transform: scale(0.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.5);
+      }
     }
 
     @keyframes star-pulse {
-      from { transform: scale(0.85) rotate(-8deg); opacity: 0.7; }
-      to { transform: scale(1.15) rotate(8deg); opacity: 1; }
+      from {
+        transform: scale(0.85) rotate(-8deg);
+        opacity: 0.7;
+      }
+
+      to {
+        transform: scale(1.15) rotate(8deg);
+        opacity: 1;
+      }
     }
 
     /* Телефоны */
@@ -735,12 +712,16 @@
       }
 
       .palette {
-        gap: 28px 10px;
+        gap: 32px 10px;
       }
 
       .swatch {
         width: 58px;
         height: 58px;
+      }
+
+      .outfit-links a {
+        font-size: 14px;
       }
 
       .deadline {
@@ -783,34 +764,9 @@
 <body>
   <div class="background-image" aria-hidden="true"></div>
 
-  <!-- Видео в начале страницы -->
-  <div class="video-screen" id="videoScreen">
-    <video
-      id="introVideo"
-      muted
-      playsinline
-      preload="metadata"
-      aria-label="Видео перед приглашением"
-    ></video>
-
-    <div class="video-controls">
-      <p class="video-message" id="videoMessage" role="status">
-        Нажмите, чтобы запустить видео
-      </p>
-
-      <button class="video-button" id="playButton" type="button">
-        Смотреть видео
-      </button>
-
-      <button class="video-button" id="skipButton" type="button">
-        Перейти к приглашению
-      </button>
-    </div>
-  </div>
-
   <div class="page">
     <!-- Титульная страница -->
-    <header class="hero" id="invitation" tabindex="-1">
+    <header class="hero" id="invitation">
       <div class="container">
         <div class="hero-content">
           <p class="eyebrow reveal from-left">
@@ -919,7 +875,7 @@
 
       <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
-      <!-- Место -->
+      <!-- Место встречи -->
       <section>
         <div class="container">
           <div class="section-heading panel reveal from-right">
@@ -963,36 +919,144 @@
               Выберите оттенок, который ближе именно вам.
             </p>
 
+            <p class="dress-hint reveal from-right">
+              Под каждым цветом можно посмотреть примеры образов в Pinterest.
+            </p>
+
             <div class="palette reveal from-right">
+
+              <!-- Шоколадный -->
               <div class="color-item" style="--tone: #553d2e">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Шоколадный</div>
+
+                <div class="outfit-links">
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=chocolate%20brown%20wedding%20guest%20dress"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Женские образы в шоколадном цвете на Pinterest"
+                  >Для женщин</a>
+
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=chocolate%20brown%20men%20wedding%20guest%20outfit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Мужские образы в шоколадном цвете на Pinterest"
+                  >Для мужчин</a>
+                </div>
               </div>
 
+              <!-- Шампань -->
               <div class="color-item" style="--tone: #dccfbc">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Шампань</div>
+
+                <div class="outfit-links">
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=champagne%20color%20wedding%20guest%20dress"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Женские образы цвета шампань на Pinterest"
+                  >Для женщин</a>
+
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=champagne%20beige%20men%20wedding%20guest%20outfit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Мужские образы цвета шампань на Pinterest"
+                  >Для мужчин</a>
+                </div>
               </div>
 
+              <!-- Пыльная роза -->
               <div class="color-item" style="--tone: #bf9c98">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Пыльная роза</div>
+
+                <div class="outfit-links">
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=dusty%20rose%20wedding%20guest%20dress"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Женские образы цвета пыльная роза на Pinterest"
+                  >Для женщин</a>
+
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=dusty%20rose%20men%20wedding%20guest%20outfit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Мужские образы цвета пыльная роза на Pinterest"
+                  >Для мужчин</a>
+                </div>
               </div>
 
+              <!-- Шалфейный -->
               <div class="color-item" style="--tone: #9aa284">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Шалфейный</div>
+
+                <div class="outfit-links">
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=sage%20green%20wedding%20guest%20dress"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Женские образы в шалфейном цвете на Pinterest"
+                  >Для женщин</a>
+
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=sage%20green%20men%20wedding%20guest%20outfit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Мужские образы в шалфейном цвете на Pinterest"
+                  >Для мужчин</a>
+                </div>
               </div>
 
+              <!-- Сливочно-жёлтый -->
               <div class="color-item" style="--tone: #f2dfa0">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Сливочно-жёлтый</div>
+
+                <div class="outfit-links">
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=butter%20yellow%20wedding%20guest%20dress"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Женские образы в сливочно-жёлтом цвете на Pinterest"
+                  >Для женщин</a>
+
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=butter%20yellow%20men%20wedding%20guest%20outfit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Мужские образы в сливочно-жёлтом цвете на Pinterest"
+                  >Для мужчин</a>
+                </div>
               </div>
 
+              <!-- Бордовый -->
               <div class="color-item" style="--tone: #650c21">
                 <div class="swatch" aria-hidden="true"></div>
                 <div class="color-name">Бордовый</div>
+
+                <div class="outfit-links">
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=burgundy%20wedding%20guest%20dress"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Женские образы в бордовом цвете на Pinterest"
+                  >Для женщин</a>
+
+                  <a
+                    href="https://www.pinterest.com/search/pins/?q=burgundy%20men%20wedding%20guest%20outfit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Мужские образы в бордовом цвете на Pinterest"
+                  >Для мужчин</a>
+                </div>
               </div>
+
             </div>
 
             <p class="dress-note reveal from-left">
@@ -1062,98 +1126,13 @@
     </div>
   </div>
 
-  <!-- Библиотека для HLS-видео в поддерживаемых браузерах -->
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
-
   <script>
     (() => {
-      const videoUrl =
-        "https://v1.pinimg.com/videos/iht/hls/97/1e/e5/971ee54dbb9c4e7ca709c3cf0c0d543c.m3u8";
-
-      const video = document.getElementById("introVideo");
-      const videoScreen = document.getElementById("videoScreen");
-      const message = document.getElementById("videoMessage");
-      const playButton = document.getElementById("playButton");
-      const skipButton = document.getElementById("skipButton");
-      const invitation = document.getElementById("invitation");
-
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
 
-      let hls = null;
-      let videoFailed = false;
-
-      function showVideoError() {
-        videoFailed = true;
-        message.textContent =
-          "Видео не удалось загрузить. Вы можете перейти к приглашению.";
-        playButton.hidden = true;
-      }
-
-      /*
-        Safari обычно воспроизводит HLS самостоятельно.
-        Для других поддерживаемых браузеров используется hls.js.
-      */
-      if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = videoUrl;
-      } else if (window.Hls && window.Hls.isSupported()) {
-        hls = new window.Hls();
-        hls.loadSource(videoUrl);
-        hls.attachMedia(video);
-
-        hls.on(window.Hls.Events.ERROR, (event, data) => {
-          if (data.fatal) {
-            showVideoError();
-          }
-        });
-      } else {
-        showVideoError();
-      }
-
-      video.addEventListener("error", showVideoError);
-
-      video.addEventListener("playing", () => {
-        if (!videoFailed) {
-          message.textContent =
-            "После видео откроется приглашение. Его также можно пропустить.";
-          playButton.hidden = true;
-        }
-      });
-
-      function openInvitation() {
-        video.pause();
-
-        if (hls) {
-          hls.destroy();
-          hls = null;
-        }
-
-        videoScreen.hidden = true;
-        invitation.focus({ preventScroll: true });
-        invitation.scrollIntoView({
-          behavior: reducedMotion ? "auto" : "smooth",
-          block: "start"
-        });
-      }
-
-      playButton.addEventListener("click", () => {
-        message.textContent = "Загружаем видео…";
-
-        const playback = video.play();
-
-        if (playback && typeof playback.catch === "function") {
-          playback.catch(() => {
-            message.textContent =
-              "Не удалось запустить видео. Попробуйте ещё раз или перейдите к приглашению.";
-          });
-        }
-      });
-
-      skipButton.addEventListener("click", openInvitation);
-      video.addEventListener("ended", openInvitation);
-
-      /* При отсутствии JavaScript текст остаётся видимым. */
+      /* Если JavaScript отключён, текст остаётся видимым. */
       if (!reducedMotion && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
           (entries) => {
@@ -1176,7 +1155,7 @@
         document.documentElement.classList.add("motion-ready");
       }
 
-      /* Переход к карте */
+      /* Волшебный переход к карте */
       const mapLink = document.querySelector(".magic-link");
       const magicOverlay = document.querySelector(".magic-overlay");
 
