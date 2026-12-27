@@ -14,8 +14,7 @@
 
   <style>
     /*
-      Файл JulyMagicFont-ExtraBold.ttf должен находиться
-      рядом с index.html.
+      Файл шрифта должен находиться рядом с index.html.
     */
     @font-face {
       font-family: "July Magic";
@@ -74,16 +73,13 @@
       text-underline-offset: 5px;
     }
 
-    a:focus-visible {
+    a:focus-visible,
+    button:focus-visible {
       outline: 3px solid #a7754d;
       outline-offset: 5px;
     }
 
-    /*
-      Фон отображается целиком.
-      Из-за разных пропорций экранов по краям
-      может быть виден бежевый цвет.
-    */
+    /* Фон показывается целиком, без обрезки. */
     .background-image {
       position: fixed;
       inset: 0;
@@ -224,7 +220,8 @@
       font-size: clamp(43px, 7vw, 65px);
     }
 
-    .panel {
+    .panel,
+    .dress-code-panel {
       padding: 45px 35px;
       border: 1px solid var(--line);
       background: rgba(255, 252, 245, 0.88);
@@ -341,13 +338,6 @@
 
     /* Дресс-код */
 
-    .dress-code-panel {
-      padding: 45px 35px;
-      border: 1px solid var(--line);
-      background: rgba(255, 252, 245, 0.88);
-      box-shadow: 0 15px 45px rgba(106, 79, 45, 0.05);
-    }
-
     .dress-code-image {
       display: block;
       width: 100%;
@@ -432,7 +422,7 @@
       font-size: 29px;
     }
 
-    /* Плавное появление */
+    /* Плавное появление текста */
 
     .motion-ready .reveal {
       opacity: 0;
@@ -552,6 +542,29 @@
         transform: scale(1.15) rotate(8deg);
         opacity: 1;
       }
+    }
+
+    /* Кнопка музыки */
+
+    .music-button {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 100;
+      min-height: 48px;
+      padding: 10px 16px;
+      border: 1px solid var(--burgundy);
+      border-radius: 24px;
+      background: var(--burgundy);
+      color: #fff;
+      font: 700 15px Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .music-button:hover {
+      background: #fffaf0;
+      color: var(--burgundy);
     }
 
     /* Телефоны */
@@ -905,6 +918,23 @@
     </div>
   </div>
 
+  <!-- Музыка: включается только по нажатию гостя -->
+  <audio
+    id="wedding-music"
+    src="./01%20Shape%20of%20my%20heart.mp3"
+    preload="none"
+    loop
+  ></audio>
+
+  <button
+    class="music-button"
+    id="music-button"
+    type="button"
+    aria-pressed="false"
+  >
+    ♫ Включить музыку
+  </button>
+
   <script>
     (() => {
       const reducedMotion = window.matchMedia(
@@ -913,7 +943,7 @@
 
       /*
         Если JavaScript отключён или IntersectionObserver
-        не поддерживается, содержимое остаётся видимым.
+        не поддерживается, текст остаётся видимым.
       */
       if (!reducedMotion && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
@@ -963,6 +993,36 @@
           magicOverlay.classList.remove("active");
         });
       }
+
+      /* Управление музыкой */
+      const music = document.getElementById("wedding-music");
+      const musicButton = document.getElementById("music-button");
+
+      function updateMusicButton() {
+        const isPlaying = !music.paused;
+        musicButton.textContent = isPlaying
+          ? "❚❚ Пауза"
+          : "♫ Включить музыку";
+        musicButton.setAttribute("aria-pressed", String(isPlaying));
+      }
+
+      music.addEventListener("play", updateMusicButton);
+      music.addEventListener("pause", updateMusicButton);
+
+      musicButton.addEventListener("click", async () => {
+        if (music.paused) {
+          try {
+            await music.play();
+          } catch (error) {
+            updateMusicButton();
+            alert(
+              "Не удалось включить музыку. Проверьте, что MP3-файл загружен рядом с index.html и его имя указано точно."
+            );
+          }
+        } else {
+          music.pause();
+        }
+      });
     })();
   </script>
 </body>
