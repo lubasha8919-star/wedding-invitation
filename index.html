@@ -79,7 +79,7 @@
       outline-offset: 5px;
     }
 
-    /* Фон показывается целиком, без обрезки */
+    /* Фоновая картинка показывается целиком */
 
     .background-image {
       position: fixed;
@@ -95,8 +95,8 @@
 
     .page {
       position: relative;
-      overflow: hidden;
       min-height: 100vh;
+      overflow: hidden;
     }
 
     .page::after {
@@ -200,7 +200,7 @@
       color: var(--burgundy);
     }
 
-    /* Разделы */
+    /* Общие разделы */
 
     section {
       position: relative;
@@ -266,7 +266,7 @@
       background: linear-gradient(to left, transparent, var(--burgundy));
     }
 
-    /* Программа */
+    /* Программа дня */
 
     .timeline {
       max-width: 690px;
@@ -336,91 +336,13 @@
       line-height: 1.7;
     }
 
-    /* Дресс-код */
+    /* Картинка вместо всего раздела дресс-кода */
 
-    .dress-description {
-      max-width: 620px;
-      margin: 0 auto 20px;
-      font-size: 20px;
-      text-align: center;
-    }
-
-    .dress-hint {
-      max-width: 620px;
-      margin: 0 auto 35px;
-      font-size: 16px;
-      line-height: 1.6;
-      text-align: center;
-    }
-
-    .palette {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 38px 18px;
-      max-width: 620px;
-      margin-inline: auto;
-    }
-
-    .color-item {
-      min-width: 0;
-      text-align: center;
-    }
-
-    .swatch {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 15px;
-      border: 1px solid rgba(101, 12, 33, 0.25);
-      border-radius: 50%;
-      background-color: var(--tone);
-      background-image: linear-gradient(
-        125deg,
-        rgba(255, 255, 255, 0.4) 0%,
-        rgba(255, 255, 255, 0.08) 19%,
-        rgba(0, 0, 0, 0.13) 37%,
-        rgba(255, 255, 255, 0.42) 51%,
-        rgba(255, 255, 255, 0.06) 64%,
-        rgba(0, 0, 0, 0.16) 82%,
-        rgba(255, 255, 255, 0.17) 100%
-      );
-      box-shadow:
-        0 0 0 5px rgba(255, 252, 245, 0.65),
-        inset 0 2px 8px rgba(255, 255, 255, 0.3),
-        0 5px 12px rgba(76, 43, 35, 0.15);
-    }
-
-    .color-name {
-      margin-bottom: 10px;
-      font-size: 18px;
-      line-height: 1.5;
-      overflow-wrap: break-word;
-    }
-
-    .outfit-links {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .outfit-links a {
-      display: inline-block;
-      color: var(--burgundy);
-      font-size: 15px;
-      line-height: 1.4;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-    }
-
-    .outfit-links a:hover {
-      color: #9c4055;
-    }
-
-    .dress-note {
-      max-width: 570px;
-      margin: 35px auto 0;
-      font-size: 18px;
-      text-align: center;
+    .dress-code-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
     }
 
     /* Анкета */
@@ -471,6 +393,8 @@
       font-weight: 700;
     }
 
+    /* Подвал */
+
     footer {
       padding: 45px 32px 70px;
       text-align: center;
@@ -497,7 +421,7 @@
       font-size: 29px;
     }
 
-    /* Медленное появление слева и справа */
+    /* Плавное появление */
 
     .motion-ready .reveal {
       opacity: 0;
@@ -678,7 +602,6 @@
 
       .intro,
       .address,
-      .dress-description,
       .rsvp-text {
         font-size: 19px;
       }
@@ -701,27 +624,12 @@
       }
 
       .event-note,
-      .color-name,
-      .dress-note,
       .form-link {
         font-size: 17px;
       }
 
       .place-card {
         padding: 42px 25px;
-      }
-
-      .palette {
-        gap: 32px 10px;
-      }
-
-      .swatch {
-        width: 58px;
-        height: 58px;
-      }
-
-      .outfit-links a {
-        font-size: 14px;
       }
 
       .deadline {
@@ -866,7 +774,9 @@
               <time class="time" datetime="2027-07-07T22:00">22:00</time>
               <div>
                 <h3 class="event-title">Завершение вечера</h3>
-                <p class="event-note">Сохраняем этот день в сердце.</p>
+                <p class="event-note">
+                  Сохраняем этот день в сердце.
+                </p>
               </div>
             </div>
           </div>
@@ -905,165 +815,15 @@
 
       <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
-      <!-- Дресс-код -->
+      <!-- Дресс-код: одна картинка -->
       <section id="dress-code">
         <div class="container narrow">
-          <div class="panel">
-            <div class="section-heading reveal from-right">
-              <p class="eyebrow">Цвета нашего праздника</p>
-              <h2 class="section-title">Дресс-код</h2>
-            </div>
-
-            <p class="dress-description reveal from-left">
-              Будем рады, если вы поддержите палитру нашей свадьбы.
-              Выберите оттенок, который ближе именно вам.
-            </p>
-
-            <p class="dress-hint reveal from-right">
-              Под каждым цветом можно посмотреть примеры образов в Pinterest.
-            </p>
-
-            <div class="palette reveal from-right">
-
-              <!-- Шоколадный -->
-              <div class="color-item" style="--tone: #553d2e">
-                <div class="swatch" aria-hidden="true"></div>
-                <div class="color-name">Шоколадный</div>
-
-                <div class="outfit-links">
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=chocolate%20brown%20wedding%20guest%20dress"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Женские образы в шоколадном цвете на Pinterest"
-                  >Для женщин</a>
-
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=chocolate%20brown%20men%20wedding%20guest%20outfit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Мужские образы в шоколадном цвете на Pinterest"
-                  >Для мужчин</a>
-                </div>
-              </div>
-
-              <!-- Шампань -->
-              <div class="color-item" style="--tone: #dccfbc">
-                <div class="swatch" aria-hidden="true"></div>
-                <div class="color-name">Шампань</div>
-
-                <div class="outfit-links">
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=champagne%20color%20wedding%20guest%20dress"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Женские образы цвета шампань на Pinterest"
-                  >Для женщин</a>
-
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=champagne%20beige%20men%20wedding%20guest%20outfit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Мужские образы цвета шампань на Pinterest"
-                  >Для мужчин</a>
-                </div>
-              </div>
-
-              <!-- Пыльная роза -->
-              <div class="color-item" style="--tone: #bf9c98">
-                <div class="swatch" aria-hidden="true"></div>
-                <div class="color-name">Пыльная роза</div>
-
-                <div class="outfit-links">
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=dusty%20rose%20wedding%20guest%20dress"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Женские образы цвета пыльная роза на Pinterest"
-                  >Для женщин</a>
-
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=dusty%20rose%20men%20wedding%20guest%20outfit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Мужские образы цвета пыльная роза на Pinterest"
-                  >Для мужчин</a>
-                </div>
-              </div>
-
-              <!-- Шалфейный -->
-              <div class="color-item" style="--tone: #9aa284">
-                <div class="swatch" aria-hidden="true"></div>
-                <div class="color-name">Шалфейный</div>
-
-                <div class="outfit-links">
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=sage%20green%20wedding%20guest%20dress"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Женские образы в шалфейном цвете на Pinterest"
-                  >Для женщин</a>
-
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=sage%20green%20men%20wedding%20guest%20outfit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Мужские образы в шалфейном цвете на Pinterest"
-                  >Для мужчин</a>
-                </div>
-              </div>
-
-              <!-- Сливочно-жёлтый -->
-              <div class="color-item" style="--tone: #f2dfa0">
-                <div class="swatch" aria-hidden="true"></div>
-                <div class="color-name">Сливочно-жёлтый</div>
-
-                <div class="outfit-links">
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=butter%20yellow%20wedding%20guest%20dress"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Женские образы в сливочно-жёлтом цвете на Pinterest"
-                  >Для женщин</a>
-
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=butter%20yellow%20men%20wedding%20guest%20outfit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Мужские образы в сливочно-жёлтом цвете на Pinterest"
-                  >Для мужчин</a>
-                </div>
-              </div>
-
-              <!-- Бордовый -->
-              <div class="color-item" style="--tone: #650c21">
-                <div class="swatch" aria-hidden="true"></div>
-                <div class="color-name">Бордовый</div>
-
-                <div class="outfit-links">
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=burgundy%20wedding%20guest%20dress"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Женские образы в бордовом цвете на Pinterest"
-                  >Для женщин</a>
-
-                  <a
-                    href="https://www.pinterest.com/search/pins/?q=burgundy%20men%20wedding%20guest%20outfit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Мужские образы в бордовом цвете на Pinterest"
-                  >Для мужчин</a>
-                </div>
-              </div>
-
-            </div>
-
-            <p class="dress-note reveal from-left">
-              Главное — ваше удобство и хорошее настроение.
-              Будем счастливы видеть каждого из вас!
-            </p>
-          </div>
+          <img
+            class="dress-code-image"
+            src="./dress-code.jpg"
+            alt="Примеры женских и мужских образов для свадьбы в бордовых, шалфейных, светлых, голубых, шоколадных и жёлтых оттенках"
+            loading="lazy"
+          >
         </div>
       </section>
 
@@ -1113,7 +873,7 @@
     </footer>
   </div>
 
-  <!-- Волшебный экран перед картой -->
+  <!-- Волшебный экран перед переходом к карте -->
   <div class="magic-overlay" aria-hidden="true">
     <div class="sparkles">
       <span></span><span></span><span></span><span></span>
@@ -1132,7 +892,10 @@
         "(prefers-reduced-motion: reduce)"
       ).matches;
 
-      /* Если JavaScript отключён, текст остаётся видимым. */
+      /*
+        Если JavaScript отключён или IntersectionObserver
+        не поддерживается, содержимое остаётся видимым.
+      */
       if (!reducedMotion && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
           (entries) => {
@@ -1146,9 +909,7 @@
           { threshold: 0.08 }
         );
 
-        const elements = document.querySelectorAll(".reveal");
-
-        elements.forEach((element) => {
+        document.querySelectorAll(".reveal").forEach((element) => {
           observer.observe(element);
         });
 
