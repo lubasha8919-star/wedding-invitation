@@ -14,7 +14,7 @@
 
   <style>
     /*
-      Файл шрифта должен находиться рядом с index.html.
+      Шрифт должен находиться рядом с index.html.
     */
     @font-face {
       font-family: "July Magic";
@@ -79,7 +79,7 @@
       outline-offset: 5px;
     }
 
-    /* Фон показывается целиком, без обрезки. */
+    /* Фон показывается целиком, без обрезки */
     .background-image {
       position: fixed;
       inset: 0;
@@ -199,7 +199,7 @@
       color: var(--burgundy);
     }
 
-    /* Общие разделы */
+    /* Разделы */
 
     section {
       position: relative;
@@ -422,7 +422,7 @@
       font-size: 29px;
     }
 
-    /* Плавное появление текста */
+    /* Плавное появление */
 
     .motion-ready .reveal {
       opacity: 0;
@@ -918,11 +918,12 @@
     </div>
   </div>
 
-  <!-- Музыка: включается только по нажатию гостя -->
+  <!-- Музыка -->
   <audio
     id="wedding-music"
     src="./01%20Shape%20of%20my%20heart.mp3"
-    preload="none"
+    preload="auto"
+    autoplay
     loop
   ></audio>
 
@@ -1000,28 +1001,38 @@
 
       function updateMusicButton() {
         const isPlaying = !music.paused;
+
         musicButton.textContent = isPlaying
-          ? "❚❚ Пауза"
+          ? "♪ Выключить музыку"
           : "♫ Включить музыку";
+
         musicButton.setAttribute("aria-pressed", String(isPlaying));
       }
 
-      music.addEventListener("play", updateMusicButton);
+      music.addEventListener("playing", updateMusicButton);
       music.addEventListener("pause", updateMusicButton);
 
       musicButton.addEventListener("click", async () => {
-        if (music.paused) {
-          try {
-            await music.play();
-          } catch (error) {
-            updateMusicButton();
-            alert(
-              "Не удалось включить музыку. Проверьте, что MP3-файл загружен рядом с index.html и его имя указано точно."
-            );
-          }
-        } else {
+        if (!music.paused) {
           music.pause();
+          return;
         }
+
+        try {
+          await music.play();
+        } catch (error) {
+          updateMusicButton();
+          alert(
+            "Не удалось включить музыку. Проверьте, что MP3-файл загружен рядом с index.html и его имя указано точно."
+          );
+        }
+      });
+
+      /* Попытка запустить музыку сразу после открытия */
+      music.play().catch(() => {
+        // Если браузер запретил автозапуск,
+        // музыку можно включить кнопкой.
+        updateMusicButton();
       });
     })();
   </script>
