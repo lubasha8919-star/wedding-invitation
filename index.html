@@ -15,7 +15,7 @@
   <style>
     /*
       Файл JulyMagicFont-ExtraBold.ttf должен находиться
-      рядом с файлом index.html.
+      рядом с index.html.
     */
     @font-face {
       font-family: "July Magic";
@@ -79,8 +79,11 @@
       outline-offset: 5px;
     }
 
-    /* Фоновая картинка показывается целиком */
-
+    /*
+      Фон отображается целиком.
+      Из-за разных пропорций экранов по краям
+      может быть виден бежевый цвет.
+    */
     .background-image {
       position: fixed;
       inset: 0;
@@ -336,12 +339,20 @@
       line-height: 1.7;
     }
 
-    /* Картинка вместо всего раздела дресс-кода */
+    /* Дресс-код */
 
-    .dress-code.png {
+    .dress-code-panel {
+      padding: 45px 35px;
+      border: 1px solid var(--line);
+      background: rgba(255, 252, 245, 0.88);
+      box-shadow: 0 15px 45px rgba(106, 79, 45, 0.05);
+    }
+
+    .dress-code-image {
       display: block;
       width: 100%;
       height: auto;
+      margin: 0 auto;
       border: 1px solid var(--line);
     }
 
@@ -596,7 +607,8 @@
         font-size: clamp(39px, 10vw, 52px);
       }
 
-      .panel {
+      .panel,
+      .dress-code-panel {
         padding: 32px 18px;
       }
 
@@ -815,15 +827,22 @@
 
       <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
-      <!-- Дресс-код: одна картинка -->
+      <!-- Дресс-код -->
       <section id="dress-code">
         <div class="container narrow">
-          <img
-            class="dress-code-image"
-            src="./dress-code.jpg"
-            alt="Примеры женских и мужских образов для свадьбы в бордовых, шалфейных, светлых, голубых, шоколадных и жёлтых оттенках"
-            loading="lazy"
-          >
+          <div class="dress-code-panel">
+            <div class="section-heading reveal from-right">
+              <p class="eyebrow">Цвета нашего праздника</p>
+              <h2 class="section-title">Дресс-код</h2>
+            </div>
+
+            <img
+              class="dress-code-image"
+              src="./dress-code.png"
+              alt="Примеры женских и мужских образов для свадьбы в бордовых, шалфейных, светлых, голубых, шоколадных и жёлтых оттенках"
+              loading="lazy"
+            >
+          </div>
         </div>
       </section>
 
